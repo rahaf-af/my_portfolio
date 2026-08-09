@@ -58,6 +58,11 @@ export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
     }, []);
 
     useEffect(() => {
+        document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+    }, [isDarkMode]);
+
+
+    useEffect(() => {
         const handleIntersect = (entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -151,7 +156,7 @@ export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
                 )}
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    
+
                     {/* زر اللغة بدون استخدام border عام مختلط */}
                     <Button
                         type="dashed"
@@ -212,11 +217,11 @@ export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
                 style={{ '--theme-primary': mainPurple }}
                 styles={{
                     body: { background: token.colorBgContainer, padding: '16px 8px' },
-                    header: { 
-                        background: token.colorBgContainer, 
+                    header: {
+                        background: token.colorBgContainer,
                         borderBottomWidth: '1px',
                         borderBottomStyle: 'solid',
-                        borderBottomColor: isDarkMode ? 'rgba(168, 85, 247, 0.15)' : 'rgba(168, 85, 247, 0.2)' 
+                        borderBottomColor: isDarkMode ? 'rgba(168, 85, 247, 0.15)' : 'rgba(168, 85, 247, 0.2)'
                     }
                 }}
             >
