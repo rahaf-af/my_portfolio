@@ -13,8 +13,6 @@ import {
 import { getLoaderConfig } from '../../../config/loaderConfig';
 
 export default function Loader({ onFinished, lang = 'en' }) {
-    // بما إن Loader موجود جوا ConfigProvider بملف App.jsx، هذا الـ token يرجع
-    // القيم الصحيحة تلقائياً حسب الوضع الحالي - مافيه داعي نخمّن isDarkMode بأنفسنا
     const { token } = theme.useToken();
 
     const [progress, setProgress] = useState(0);
@@ -72,11 +70,7 @@ export default function Loader({ onFinished, lang = 'en' }) {
         <div
             style={{
                 position: 'fixed',
-                top: 0,
-                left: 0,
-                width: '100vw',
-                height: '100vh',
-                // نفس خلفية الصفحة الأساسية (bodyBg) بالظبط، من ملف الثيم مباشرة
+                inset: 0,
                 background: token.colorBgLayout,
                 display: 'flex',
                 alignItems: 'center',
@@ -111,7 +105,6 @@ export default function Loader({ onFinished, lang = 'en' }) {
                 style={{
                     width: '100%',
                     maxWidth: '540px',
-                    // نفس خلفية باقي الكاردات بالموقع بالظبط (colorBgContainer)
                     background: token.colorBgContainer,
                     backdropFilter: 'blur(16px)',
                     WebkitBackdropFilter: 'blur(16px)',
@@ -137,7 +130,6 @@ export default function Loader({ onFinished, lang = 'en' }) {
                     gap: '8px'
                 }}>
                     <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                        {/* ألوان أزرار التيرمينال (أحمر/أصفر/أخضر) ثابتة عمداً، ما تتبع الثيم */}
                         <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ef4444' }} />
                         <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#f59e0b' }} />
                         <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981' }} />

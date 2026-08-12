@@ -24,7 +24,7 @@ export const getTimelineData = (isAr) => [
     {
         type: 'work',
         role: isAr ? 'مهندسة برمجيات' : 'Software Engineer',
-        company: isAr ? 'أكاديمية السـعودية الرقمية' : 'Saudi Digital Academy',
+        company: isAr ? 'الأكاديمية السـعودية الرقمية' : 'Saudi Digital Academy',
         period: isAr ? 'أغسطس 2025 - نوفمبر 2025' : 'Aug 2025 - Nov 2025',
         location: isAr ? 'الرياض، المملكة العربية السعودية • عن بُعد' : 'Riyadh, Saudi Arabia • Remote',
         description: isAr
@@ -35,7 +35,7 @@ export const getTimelineData = (isAr) => [
     {
         type: 'work',
         role: isAr ? 'مطورة واجهات أمامية' : 'Front-End Developer',
-        company: 'TechWin',
+        company: isAr? 'تكوين':'TechWin',
         period: isAr ? 'نوفمبر 2025 - يوليو 2026' : 'Nov 2025 - Jul 2026',
         location: isAr ? 'مكة المكرمة، المملكة العربية السعودية • هجين' : 'Makkah, Saudi Arabia • Hybrid',
         description: isAr

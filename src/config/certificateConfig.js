@@ -25,7 +25,7 @@ export const getCertificateConfig = (isAr) => ({
         },
         {
             id: 2,
-            title: isAr ? 'تطوير الواجهات باستخدام React.js' : 'Interface Development using React.js',
+            title: isAr ? 'تطوير الواجهات باستخدام React.js' : 'Development using React.js',
             institution: isAr ? 'أكاديمية طويق' : 'Tuwaiq Academy',
             period: isAr ? 'مايو ٢٠٢٥' : 'May 2025',
             code: '02 // TWQ_R.J',
