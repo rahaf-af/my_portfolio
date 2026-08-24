@@ -1,105 +1,128 @@
 /* ================= navbar.css ================= */
 
-/* إزالة أي حدود سفليّة أو خلفيات افتراضية */
 .custom-nav-menu {
     border-bottom: none !important;
     border-inline-end: none !important;
 }
 
-/* تنسيق العناصر الافتراضية */
 .custom-nav-menu .ant-menu-item {
     position: relative;
     transition: all 0.3s ease !important;
     font-weight: 500;
     padding: 0 18px !important;
-    color: #9ca3af !important;
+    color: var(--theme-primary, #a855f7) !important;
 }
 
-/* إلغاء الخط التفاعلي الافتراضي من AntD عشان ما يلوّن حد القائمة عند الـ hover */
+.custom-nav-menu .ant-menu-item span {
+    color: var(--theme-primary, #a855f7) !important;
+}
+
 .custom-nav-menu .ant-menu-item::after {
     border-bottom-color: transparent !important;
-    transition: none !important;
+    display: none !important;
 }
 
-/* عند تمرير الماوس (Hover) */
 .custom-nav-menu .ant-menu-item:hover {
     color: var(--theme-primary, #c084fc) !important;
     background: transparent !important;
-    transform: translateY(-2px);
+    transform: scale(1.05);
 }
 
-/* العنصر النشط المضلل (Active / Selected) */
 .custom-nav-menu .ant-menu-item-selected {
-    color: #ffffff !important;
+    color: var(--theme-primary, #a855f7) !important;
     background: transparent !important;
-    font-weight: 600;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
 }
 
-/* الخط السفلي للشاشات الكبيرة (Desktop) مرتبط بلون الثيم */
+
+/* الخط في الشاشات الكبيرة (تم تحديثه ليتكيف بدقة مع اتجاهات اللغات العربية والإنجليزية) */
 .custom-nav-menu .ant-menu-item-selected::after {
     content: '' !important;
     position: absolute !important;
-    bottom: 10px !important;
-    left: 25% !important;
-    width: 50% !important;
+    bottom: 11px !important;
+    inset-inline-start: 12px !important;
+    inset-inline-end: 12px !important;
+    width: auto !important;
     height: 2px !important;
-    background: var(--theme-primary, #a855f7) !important;
+    background: linear-gradient(90deg, transparent, var(--theme-primary, #a855f7), transparent) !important;
     border-radius: 4px !important;
+    display: block !important;
     border-bottom: none !important;
 }
 
-/* تعديل موضع الخط للشاشات الصغيرة والتابلت (أقل من 1024px) */
+/* الشاشات الصغيرة (Drawer): تصميم عصري، مدمج، وبطاقات تفاعلية أنيقة */
 @media (max-width: 1023px) {
-
-    /* تنسيق هادئ ونظيف للـ Drawer باستخدام الـ class الأصلي */
     .ant-drawer .custom-nav-menu {
         background: transparent !important;
         border-inline-end: none !important;
-        padding: 10px 0 !important;
+        padding: 8px 6px !important;
+    }
+    
+    /* النصوص والأيقونات */
+    .ant-drawer .custom-nav-menu .ant-menu-item,
+    .ant-drawer .custom-nav-menu .ant-menu-item span {
+        color: var(--theme-primary, #a855f7) !important;
+        font-size: 14px !important;
     }
 
+    .ant-drawer .custom-nav-menu .ant-menu-item svg {
+        fill: none !important;
+        stroke: var(--theme-primary, #a855f7) !important;
+        stroke-width: 2px !important;
+        width: 17px !important;
+        height: 17px !important;
+    }
+
+    /* تقليل الارتفاع وإعطاء شكل بطاقة متناسق */
     .ant-drawer .custom-nav-menu .ant-menu-item {
-        margin: 4px 12px !important;
-        border-radius: 8px !important;
-        height: 48px !important;
+        margin: 6px 8px !important;
+        border-radius: 12px !important;
+        height: 42px !important;
         display: flex !important;
         align-items: center !important;
         position: relative !important;
-        transition: all 0.2s ease !important;
+        transition: all 0.25s ease !important;
     }
-
-    /* إلغاء الخط التفاعلي الافتراضي من AntD جوا الـ Drawer عشان ما يلوّن حد العنصر عند الـ hover */
+    
     .ant-drawer .custom-nav-menu .ant-menu-item::after {
-        border-bottom-color: transparent !important;
-        transition: none !important;
+        display: none !important;
     }
-
-    /* تأثير مرور الماوس الناعم مع حركة بسيطة بدل تلوين الحد */
+    
     .ant-drawer .custom-nav-menu .ant-menu-item:hover {
-        background: rgba(168, 85, 247, 0.06) !important;
-        transform: translateY(-2px);
+        background: rgba(168, 85, 247, 0.08) !important;
+        transform: translateX(4px);
     }
-
-    /* العنصر النشط مع الخط السفلي الأنيق والمتوهج بلون الثيم */
+    
+    /* العنصر النشط: خلفية بطاقة خفيفة جداً مع إضاءة جانبية فخمة */
     .ant-drawer .custom-nav-menu .ant-menu-item-selected {
-        background: transparent !important;
+        background: rgba(168, 85, 247, 0.12) !important;
+        color: var(--theme-primary, #a855f7) !important;
+        box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.2);
     }
-
+    
+    /* الخط الرأسي الجانبي للعنصر النشط داخل البطاقة */
     .ant-drawer .custom-nav-menu .ant-menu-item-selected::after {
         content: '' !important;
         position: absolute !important;
-        top: auto !important;
-        bottom: 0px !important;
-        left: 16px !important;
-        right: 16px !important;
-        width: auto !important;
-        height: 2px !important;
+        top: 25% !important;
+        bottom: 25% !important;
+        left: 2px !important;
+        right: auto !important;
+        width: 3.5px !important;
+        height: auto !important;
         background: var(--theme-primary, #a855f7) !important;
         border-radius: 4px !important;
         display: block !important;
+        border-bottom: none !important;
+        box-shadow: 0 0 10px var(--theme-primary, #a855f7);
     }
-
-
+    
+    /* دعم اللغات (العربية/الإنجليزية) لتوافق اتجاه الخط الجانبي */
+    .ant-drawer-left .custom-nav-menu .ant-menu-item-selected::after {
+        left: auto !important;
+        right: 2px !important;
+    }
 }
 
 /* Custom theme switch with precise icon placement */
@@ -124,7 +147,6 @@
     inset-inline-start: calc(100% - 22px) !important;
 }
 
-/* استخدام inset-inline-end لضمان انعكاس مكان القمر تلقائياً بين الإنجليزية والعربية */
 .fancy-theme-switch:not(.ant-switch-checked)::after {
     content: "";
     position: absolute;
@@ -140,12 +162,10 @@
     z-index: 1;
 }
 
-/* تكبير وتلوين أيقونة الشمس بلون الثيم الجديد عند التفعيل مع دعم الانعكاس */
 .fancy-theme-switch.ant-switch-checked .ant-switch-inner .anticon-sun {
     color: #9303C5 !important;
     font-size: 17px !important;
 }
-
 
 .fancy-theme-switch .ant-switch-inner {
     display: flex !important;
@@ -155,6 +175,7 @@
     height: 100% !important;
 }
 
+/* تنسيق الفراشة الأصلي */
 .nav-butterfly {
     width: 35px;
     height: 35px;

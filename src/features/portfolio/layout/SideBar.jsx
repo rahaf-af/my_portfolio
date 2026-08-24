@@ -4,6 +4,7 @@ import { MenuOutlined, SunOutlined, GlobalOutlined } from '@ant-design/icons';
 import { Outlet } from 'react-router-dom';
 import Butterfly from '../components/Butterfly';
 import { navbarConfig } from '../../../config/navbarConfig';
+import { Home, User, Code2, Briefcase, GraduationCap, FolderGit2, Mail, Sparkles } from 'lucide-react';
 import './navbar.css';
 
 const { Header, Content, Footer } = Layout;
@@ -13,6 +14,19 @@ const SECTION_MAP = Object.keys(navbarConfig.sections).reduce((acc, key) => {
     acc[key] = navbarConfig.sections[key].id;
     return acc;
 }, {});
+
+const getSectionIcon = (key) => {
+    switch (key) {
+        case '1': return <Home size={18} strokeWidth={2.2} />;
+        case '2': return <User size={18} strokeWidth={2.2} />;
+        case '3': return <Code2 size={18} strokeWidth={2.2} />;
+        case '4': return <Briefcase size={18} strokeWidth={2.2} />;
+        case '5': return <GraduationCap size={18} strokeWidth={2.2} />;
+        case '6': return <FolderGit2 size={18} strokeWidth={2.2} />;
+        case '7': return <Mail size={18} strokeWidth={2.2} />;
+        default: return <Sparkles size={18} strokeWidth={2.2} />;
+    }
+};
 
 export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
     const [activeKey, setActiveKey] = useState('1');
@@ -93,10 +107,18 @@ export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
         const section = navbarConfig.sections[key];
         return {
             key: key,
+            icon: !isLargeScreen ? getSectionIcon(key) : undefined,
             onClick: () => handleScrollToSection(section.id, key),
             label: (
                 <span
-                    style={{ display: 'block', width: '100%', color: mainPurple, fontWeight: '600', fontSize: 16 }}
+                    style={{ 
+                        display: 'block', 
+                        width: '100%', 
+                        fontWeight: '600', 
+                        fontSize: 15,
+                        /* استخدام لون الثيم الأساسي في القائمة الجانبية حصراً لراحة العين ووضوح القراءة */
+                        color: !isLargeScreen ? mainPurple : undefined 
+                    }}
                 >
                     {section.labels[lang]}
                 </span>
@@ -119,11 +141,11 @@ export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
                     top: 0,
                     zIndex: 100,
                     background: token.colorBgContainer,
-                    boxShadow: `0 10px 30px ${mainPurple}33`,
+                    backdropFilter: 'blur(16px)',
+                    boxShadow: isDarkMode ? '0 10px 30px rgba(0, 0, 0, 0.4)' : `0 10px 30px ${mainPurple}15`,
                     '--theme-primary': mainPurple,
                 }}
             >
-                {/* تم عكس اتجاه الـ flex بناءً على اللغة لضمان بقاء الفراشة في نهاية الاسم دائماً */}
                 <div style={{ fontSize: '20px', fontWeight: 'bold', display: 'flex', alignItems: 'center', flexDirection: lang === 'ar' ? 'row-reverse' : 'row' }}>
                     <span style={{ color: mainPurple }}>{navbarConfig.brand.name}</span>
                     <div
@@ -156,15 +178,13 @@ export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
                 )}
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-
-                    {/* زر اللغة بدون استخدام border عام مختلط */}
                     <Button
                         type="dashed"
                         icon={<GlobalOutlined style={{ color: mainPurple, fontSize: '14px' }} />}
                         onClick={toggleLanguage}
                         style={{
-                            height: '26px',
-                            width: '52px',
+                            height: '28px',
+                            width: '54px',
                             borderWidth: '1.5px',
                             borderStyle: 'dashed',
                             borderColor: `${mainPurple}80`,
@@ -172,7 +192,7 @@ export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
                             color: mainPurple,
                             fontWeight: 'bold',
                             fontSize: '11px',
-                            borderRadius: '13px',
+                            borderRadius: '14px',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -196,8 +216,9 @@ export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
                     {!isLargeScreen && (
                         <Button
                             type="text"
-                            icon={<MenuOutlined style={{ color: token.colorText, fontSize: '25px' }} />}
+                            icon={<MenuOutlined style={{ color: token.colorText, fontSize: '22px' }} />}
                             onClick={() => setOpenDrawer(true)}
+                            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px' }}
                         />
                     )}
                 </div>
@@ -206,17 +227,17 @@ export default function SideBar({ isDarkMode, setIsDarkMode, lang, setLang }) {
             <Drawer
                 key={`nav-drawer-${lang}`}
                 title={
-                    <div style={{ fontSize: '18px', fontWeight: 'bold' }}>
+                    <div style={{ fontSize: '18px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <span style={{ color: mainPurple }}>{navbarConfig.brand.name}</span>
                     </div>
                 }
                 placement={lang === 'ar' ? 'left' : 'right'}
                 onClose={() => setOpenDrawer(false)}
                 open={openDrawer}
-                size={260}
+                size={280}
                 style={{ '--theme-primary': mainPurple }}
                 styles={{
-                    body: { background: token.colorBgContainer, padding: '16px 8px' },
+                    body: { background: token.colorBgContainer, padding: '16px 12px' },
                     header: {
                         background: token.colorBgContainer,
                         borderBottomWidth: '1px',
