@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
         accent: '#B58CFF',
         status: 'wip',
         liveUrl: '',
-        githubUrl: '', // ← Lavendra's GitHub repository link
+        githubUrl: 'https://github.com/rahaf-af/lavendra.git', // ← Lavendra's GitHub repository link
         tags: ['React', 'TypeScript'],
         chips: 0,
     },
