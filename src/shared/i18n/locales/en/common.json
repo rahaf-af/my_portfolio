@@ -41,5 +41,6 @@
     },
     "footer": {
         "text": "© {{year}} Rahaf Fallatah · designed and built by hand"
-    }
+    },
+    "loading": "Loading…"
 }

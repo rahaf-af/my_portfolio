@@ -23,9 +23,13 @@ export function CertificateDeck({ onOpen }: { onOpen: (certificate: Certificate)
     const swiped = useRef(false);
     const n = CERTIFICATES.length;
 
-    // after the entrance, hovering should react at once (no stagger delay)
+    // after the entrance, hovering should react at once (no stagger delay).
+    // The real scans start downloading now, so they are ready when a card is opened.
     useEffect(() => {
         if (!inView) return;
+        CERTIFICATES.forEach(({ image }) => {
+            if (image) new Image().src = image;
+        });
         const timer = window.setTimeout(() => setSettled(true), 900);
         return () => window.clearTimeout(timer);
     }, [inView]);

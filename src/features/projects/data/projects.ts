@@ -90,13 +90,14 @@ export const PROJECTS: Project[] = [
     },
 ];
 
-/** logos for the tech tags (a tag without a logo just shows its name) */
-export const TAG_ICONS: Record<string, IconType> = {
-    React: SiReact,
-    TypeScript: SiTypescript,
-    'Ant Design': SiAntdesign,
-    'TanStack Query': SiReactquery,
+/** logos for the tech tags, in their brand colors (a tag without a logo just shows its name) */
+export const TAG_ICONS: Record<string, { icon: IconType; color: string }> = {
+    React: { icon: SiReact, color: '#149ECA' },
+    TypeScript: { icon: SiTypescript, color: '#3178C6' },
+    'Ant Design': { icon: SiAntdesign, color: '#1677FF' },
+    'TanStack Query': { icon: SiReactquery, color: '#FF4154' },
 };
+
 
 /** projects that have a story page (texts in projects.json → story.<id>) */
 export type StoryId = 'marsad';

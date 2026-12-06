@@ -17,6 +17,16 @@
     height: 14px;
 }
 
+/* the logo in its own color on the page and on the light cards; white on the dark cards */
+.page svg,
+:global(html.light) .card svg {
+    color: var(--c, currentColor);
+}
+
+:global(html:not(.light)) .page svg {
+    filter: brightness(1.25);
+}
+
 .card {
     border: 1px solid rgba(255, 255, 255, 0.13);
     background: rgba(255, 255, 255, 0.07);

@@ -1,4 +1,4 @@
-/* always dark, like a real terminal, in both themes */
+/* a terminal in the site's colors: dark by night, light by day */
 .console {
     grid-area: con;
     display: flex;
@@ -175,4 +175,40 @@
     .log div {
         white-space: normal;
     }
+}
+
+/* ---------- light mode ---------- */
+:global(html.light) .console {
+    border-color: var(--border);
+    background: var(--surface);
+    color: #3d3450;
+}
+
+:global(html.light) .head {
+    border-bottom-color: var(--border);
+}
+
+:global(html.light) .hint,
+:global(html.light) .term,
+:global(html.light) .term button,
+:global(html.light) .log i {
+    color: #8a7fa0;
+}
+
+:global(html.light) .term button {
+    border-color: var(--border-strong);
+}
+
+:global(html.light) .term i {
+    background: var(--ok);
+    box-shadow: 0 0 8px var(--ok);
+}
+
+:global(html.light) .log b {
+    background: var(--primary-soft);
+    color: var(--primary-text);
+}
+
+:global(html.light) .end {
+    color: var(--ok);
 }
