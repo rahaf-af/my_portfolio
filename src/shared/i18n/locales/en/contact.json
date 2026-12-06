@@ -1,0 +1,52 @@
+{
+    "title": {
+        "lead": "Have an idea waiting to be built?",
+        "soft": "I'd love to be the one who turns it into an interface."
+    },
+    "sub": "Press it, and let's start something together.",
+    "launch": {
+        "label": "Launch",
+        "aria": "Launch: open the contact window"
+    },
+    "card": {
+        "title": "I'd love to hear from you.",
+        "text": "An idea, an opportunity, or a question."
+    },
+    "ways": {
+        "email": "Email",
+        "linkedin": "LinkedIn",
+        "github": "GitHub"
+    },
+    "chat": {
+        "who": "Rahaf",
+        "online": "Online now",
+        "send": "Send",
+        "subject": "New message from the portfolio",
+        "name": {
+            "q": "Hi! What's your name? 😊",
+            "label": "Your name",
+            "placeholder": "Type your name…",
+            "error": "Type your name so I know what to call you 🙂"
+        },
+        "email": {
+            "q": "Nice to meet you, {{name}}! What's your email, so I can reply?",
+            "label": "Your email",
+            "placeholder": "name@example.com",
+            "error": "Please check the email ✉️"
+        },
+        "message": {
+            "q": "What's the idea on your mind? Tell me ✨",
+            "label": "Your message",
+            "placeholder": "Write your idea or question…",
+            "error": "Tell me a bit more, at least 10 characters 🙏"
+        },
+        "sending": "Sending…",
+        "sent": {
+            "title": "Your message arrived, {{name}} ✨",
+            "text": "Thank you for your time, I look forward to reading your idea 💜",
+            "again": "New message"
+        },
+        "failed": "The message didn't go through. Try again, or email me directly.",
+        "retry": "Try again"
+    }
+}

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AboutSection } from '../../features/about/AboutSection';
 import { CertificatesSection } from '../../features/certificates/CertificatesSection';
+import { ContactSection } from '../../features/contact/ContactSection';
 import { HeroSection } from '../../features/hero/HeroSection';
 import { JourneySection } from '../../features/journey/JourneySection';
 import { ProjectsSection } from '../../features/projects/ProjectsSection';
@@ -26,6 +27,7 @@ export function HomePage() {
             <SkillsSection />
             <ProjectsSection />
             <CertificatesSection />
+            <ContactSection />
         </>
     );
 }
