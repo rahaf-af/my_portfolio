@@ -15,6 +15,11 @@ import { LayerCard, type CardState } from '../LayerCard/LayerCard';
 import { StackConsole } from '../StackConsole/StackConsole';
 import styles from './SkillBoard.module.css';
 
+/** how much slower than the base timings the run plays (1 = original speed) */
+const PACE = 1.6;
+/** a short stop on each card before its demo acts, so the eye can catch up */
+const SETTLE = 450;
+
 const MOBILE = '(max-width: 900px)';
 const isMobile = () => window.matchMedia(MOBILE).matches;
 
@@ -57,6 +62,8 @@ export function SkillBoard() {
 
         const mobile = isMobile();
         const fast = reduced;
+        // one calm pace for the whole run: every pause is stretched by it
+        const pause = (ms: number, quick: number) => wait(fast ? quick : ms * PACE);
         let at: LayerId = 'core';
 
         const go = async (to: LayerId) => {
@@ -66,7 +73,7 @@ export function SkillBoard() {
             if (mobile) {
                 setActive(to);
                 cards.current[to]?.scrollIntoView({ behavior: fast ? 'auto' : 'smooth', block: 'center' });
-                await wait(fast ? 150 : 750);
+                await pause(750, 150);
             } else if (!fast && overlay.current && fromIcon && toIcon) {
                 setActive(null);
                 await flyOrb(overlay.current, fromIcon, toIcon, { path: styles.path, orb: styles.orb, ring: styles.ring });
@@ -75,39 +82,42 @@ export function SkillBoard() {
                 setActive(to);
             }
             at = to;
+            // let the card light up before anything happens inside it
+            await pause(SETTLE, 0);
         };
 
         setActive('core');
+        await pause(SETTLE, 0);
         if (mobile) {
             cards.current.core?.scrollIntoView({ behavior: fast ? 'auto' : 'smooth', block: 'center' });
-            await wait(600);
+            await pause(600, 0);
         }
-        await css.current?.build(fast ? 80 : 260);
-        await wait(fast ? 100 : 400);
+        await css.current?.build(fast ? 80 : 260 * PACE);
+        await pause(400, 100);
 
         await go('frameworks');
         react.current?.like();
-        await wait(fast ? 100 : 500);
+        await pause(500, 100);
 
         await go('backend');
         api.current?.pending();
-        await wait(fast ? 100 : 400);
+        await pause(400, 100);
 
         await go('databases');
         db.current?.run();
-        await wait(fast ? 200 : 950);
+        await pause(950, 200);
 
         await go('backend');
         api.current?.respond();
-        await wait(fast ? 100 : 600);
+        await pause(600, 100);
 
         await go('frameworks');
         react.current?.like();
-        await wait(fast ? 100 : 500);
+        await pause(500, 100);
 
         await go('tools');
-        while (!git.current?.step()) await wait(fast ? 60 : 380);
-        await wait(fast ? 100 : 500);
+        while (!git.current?.step()) await pause(380, 60);
+        await pause(500, 100);
 
         setDone(SKILL_LAYERS.map((l) => l.id));
         setActive(null);
@@ -122,7 +132,7 @@ export function SkillBoard() {
     useEffect(() => {
         if (!inView || autoRan.current || isMobile() || reduced) return;
         autoRan.current = true;
-        const timer = window.setTimeout(run, 500);
+        const timer = window.setTimeout(run, 900);
         return () => window.clearTimeout(timer);
     }, [inView, reduced, run]);
 

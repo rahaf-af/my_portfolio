@@ -34,7 +34,7 @@ export function DbDemo({ log, ref }: DemoProps<DbDemoHandle>) {
                 <tbody key={runs}>
                     {runs > 0 &&
                         SKILL_LAYERS.map((layer, i) => (
-                            <tr key={layer.id} style={{ animationDelay: `${i * 110}ms` }}>
+                            <tr key={layer.id} style={{ animationDelay: `${i * 160}ms` }}>
                                 <td>{layer.id}</td>
                                 <td>{layer.skills.length}</td>
                             </tr>
