@@ -1,0 +1,75 @@
+.cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    width: max-content;
+    margin: var(--space-7) auto 0;
+    color: var(--faint);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.cue:hover {
+    color: var(--primary-text);
+}
+
+.label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* the line: a light travels down it, again and again */
+.line {
+    position: relative;
+    width: 1.5px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: linear-gradient(var(--border), transparent);
+}
+
+.line i {
+    position: absolute;
+    inset-inline: 0;
+    top: -40%;
+    height: 40%;
+    border-radius: 2px;
+    background: linear-gradient(transparent, var(--primary), var(--pink));
+    animation: run 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+.chevron {
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    animation: nudge 2.2s ease-in-out infinite;
+}
+
+@keyframes run {
+    to {
+        top: 100%;
+    }
+}
+
+@keyframes nudge {
+    0%,
+    60%,
+    100% {
+        transform: none;
+    }
+
+    75% {
+        transform: translateY(4px);
+    }
+}
+
+@media (max-width: 900px) {
+    .cue {
+        margin-top: var(--space-6);
+    }
+
+    .line {
+        height: 40px;
+    }
+}

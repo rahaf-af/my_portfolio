@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { AboutSection } from '../../features/about/AboutSection';
 import { HeroSection } from '../../features/hero/HeroSection';
 
 /** The one-page portfolio. Each section is its own feature, added in order. */
@@ -16,6 +17,7 @@ export function HomePage() {
     return (
         <>
             <HeroSection />
+            <AboutSection />
         </>
     );
 }

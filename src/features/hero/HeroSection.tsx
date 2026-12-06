@@ -3,6 +3,7 @@ import { useState, type CSSProperties } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { useSectionLink } from '../../app/layout/hooks/useSectionLink';
 import { Button, LinkButton } from '../../shared/components/Button/Button';
+import { ScrollCue } from '../../shared/components/ScrollCue/ScrollCue';
 import { cx } from '../../shared/lib/cx';
 import { HeroName } from './components/HeroName/HeroName';
 import { HeroTerminal } from './components/HeroTerminal/HeroTerminal';
@@ -59,6 +60,10 @@ export function HeroSection() {
                     <div className={cx(styles.memoji, styles.after)} style={step(1)}>
                         <Memoji ready={ready} />
                     </div>
+                </div>
+
+                <div className={cx(styles.after, styles.cueRow)} style={step(4)}>
+                    <ScrollCue from="top" />
                 </div>
             </div>
 

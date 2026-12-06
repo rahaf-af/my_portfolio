@@ -1,0 +1,13 @@
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.9s var(--ease),
+        transform 0.9s var(--ease);
+    transition-delay: calc(var(--d, 0) * 110ms);
+}
+
+.in {
+    opacity: 1;
+    transform: none;
+}

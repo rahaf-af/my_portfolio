@@ -1,6 +1,6 @@
 .hero {
     position: relative;
-    padding: calc(var(--header) + var(--space-7)) 0 var(--space-8);
+    padding: calc(var(--header) + var(--space-7)) 0 var(--space-4);
     overflow: clip;
 }
 
@@ -68,6 +68,11 @@
     transform: scaleX(-1);
 }
 
+.cueRow {
+    display: flex;
+    justify-content: center;
+}
+
 /* choreography: each block appears after the name */
 .after {
     opacity: 0;
@@ -109,7 +114,6 @@
 @media (max-width: 900px) {
     .hero {
         padding-top: calc(var(--header) + var(--space-6));
-        padding-bottom: var(--space-8);
     }
 
     .grid {

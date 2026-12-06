@@ -30,5 +30,13 @@
         "title": "This page got lost on the way",
         "text": "The link is wrong or the page has moved somewhere else.",
         "back": "Back to home"
+    },
+    "next": {
+        "about": "Get to know me",
+        "journey": "See my journey",
+        "skills": "Explore my skills",
+        "projects": "See my work",
+        "certificates": "My certificates",
+        "contact": "Let's talk"
     }
 }

@@ -1,0 +1,29 @@
+{
+    "statement": "Every interface starts as a small idea. And I love the moment it becomes <hl>real</hl>: it moves, it responds, and <hl>people feel at ease with it.</hl>",
+    "story": {
+        "p1": "Hi, I'm Rahaf 👋 a front-end developer, and nothing makes me happier than watching an idea turn into something real, <k3>instantly</k3>.",
+        "p2": "I love the <k1>small details</k1> nobody notices but everybody feels. I make sure my interfaces are comfortable and work <k2>on every screen</k2>, in Arabic and in English.",
+        "p3": "Because I like to understand the whole picture, I learned the back end and databases too. And I'm still <k4>learning every day</k4>: every project teaches me something new.",
+        "hint": "Hover the highlighted words to see their card ↘",
+        "hintTouch": "Tap the highlighted words to see their card ↓"
+    },
+    "cards": {
+        "details": {
+            "title": "Small details",
+            "text": "A gap, a motion, a color. They are the difference between an interface that works and one people enjoy."
+        },
+        "screens": {
+            "title": "On every screen",
+            "text": "From the phone to the big screen, the interface adapts and stays comfortable."
+        },
+        "instant": {
+            "title": "Instant results",
+            "text": "Move the slider and the result is right there. That feeling is what I love about front end.",
+            "slider": "Shape roundness"
+        },
+        "learning": {
+            "title": "Learning every day",
+            "text": "From university to bootcamps to a startup, every stop added something new."
+        }
+    }
+}

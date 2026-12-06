@@ -1,0 +1,25 @@
+.kw {
+    cursor: pointer;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-bottom: 2px;
+    border-radius: 4px;
+    color: var(--text);
+    font-weight: 600;
+    background: linear-gradient(var(--primary), var(--primary)) 0 100% / 100% 2px no-repeat;
+    transition:
+        background-size 0.3s var(--ease),
+        color 0.3s;
+}
+
+.kw:hover,
+.on {
+    color: var(--primary-text);
+    background-image: linear-gradient(var(--primary-soft), var(--primary-soft));
+    background-size: 100% 100%;
+}
+
+.kw:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
