@@ -1,13 +1,14 @@
 .pipe {
     display: flex;
     align-items: center;
-    gap: var(--space-5);
-    font: 500 13.5px var(--font-sans);
+    font: 500 13px var(--font-sans);
 }
 
 .link {
-    position: relative;
-    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 4px;
     color: var(--faint);
     text-decoration: none;
     white-space: nowrap;
@@ -18,30 +19,56 @@
     color: var(--text);
 }
 
-/* reading progress of the current section */
-.link::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--primary);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.3s var(--ease);
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    transition: all 0.35s var(--ease);
 }
 
-:global([dir='ltr']) .link::after {
-    transform-origin: left;
+.done {
+    color: var(--muted);
+}
+
+.done .dot {
+    background: var(--primary);
+    border-color: var(--primary);
 }
 
 .active {
     color: var(--text);
 }
 
-.active::after {
-    transform: scaleX(max(0.12, var(--fill, 0)));
+.active .dot {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow:
+        0 0 0 4px var(--glow),
+        0 0 12px var(--primary);
+}
+
+.line {
+    position: relative;
+    width: 20px;
+    height: 1.5px;
+    margin: 0 4px;
+    overflow: hidden;
+    background: var(--border);
+}
+
+.line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    transform: scaleX(var(--fill, 0));
+    transform-origin: right;
+    transition: transform 0.4s var(--ease);
+}
+
+:global([dir='ltr']) .line::after {
+    transform-origin: left;
 }
 
 @media (max-width: 1050px) {

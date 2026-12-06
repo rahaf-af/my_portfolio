@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useScrollFrame } from '../../../../shared/hooks/useScrollFrame';
 import { cx } from '../../../../shared/lib/cx';
@@ -11,36 +11,52 @@ interface PipelineNavProps {
     active: number;
 }
 
-/** Quiet text links. Under the current section, a thin line fills up as you read through it. */
+/** Section names joined by lines that fill up as you read through each section. */
 export function PipelineNav({ active }: PipelineNavProps) {
     const { t } = useTranslation();
     const onSectionClick = useSectionLink();
-    const links = useRef<Array<HTMLAnchorElement | null>>([]);
+    const lines = useRef<Array<HTMLSpanElement | null>>([]);
 
     useScrollFrame(() => {
-        const el = links.current[active];
-        const section = document.getElementById(SECTIONS[active]);
-        if (!el || !section) return;
-        const rect = section.getBoundingClientRect();
-        const fill = Math.min(1, Math.max(0, (window.innerHeight * ACTIVE_LINE - rect.top) / rect.height));
-        el.style.setProperty('--fill', String(fill));
+        const line = window.innerHeight * ACTIVE_LINE;
+        lines.current.forEach((el, i) => {
+            if (!el) return;
+            let fill = 0;
+            if (i < active) fill = 1;
+            else if (i === active) {
+                const section = document.getElementById(SECTIONS[i]);
+                if (section) {
+                    const rect = section.getBoundingClientRect();
+                    fill = Math.min(1, Math.max(0, (line - rect.top) / rect.height));
+                }
+            }
+            el.style.setProperty('--fill', String(fill));
+        });
     });
 
     return (
         <nav className={styles.pipe} aria-label={t('nav.label')}>
             {SECTIONS.map((id, i) => (
-                <a
-                    key={id}
-                    ref={(el) => {
-                        links.current[i] = el;
-                    }}
-                    href={`/#${id}`}
-                    onClick={onSectionClick(id)}
-                    className={cx(styles.link, i === active && styles.active)}
-                    aria-current={i === active ? 'location' : undefined}
-                >
-                    {t(`nav.${id}`)}
-                </a>
+                <Fragment key={id}>
+                    {i > 0 && (
+                        <span
+                            className={styles.line}
+                            ref={(el) => {
+                                lines.current[i - 1] = el;
+                            }}
+                            aria-hidden="true"
+                        />
+                    )}
+                    <a
+                        href={`/#${id}`}
+                        onClick={onSectionClick(id)}
+                        className={cx(styles.link, i < active && styles.done, i === active && styles.active)}
+                        aria-current={i === active ? 'location' : undefined}
+                    >
+                        <i className={styles.dot} aria-hidden="true" />
+                        {t(`nav.${id}`)}
+                    </a>
+                </Fragment>
             ))}
         </nav>
     );
