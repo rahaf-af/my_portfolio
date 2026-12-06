@@ -14,7 +14,8 @@ interface ScrollCueProps {
 export function ScrollCue({ from }: ScrollCueProps) {
     const { t } = useTranslation();
     const onSectionClick = useSectionLink();
-    const next = SECTIONS[SECTIONS.indexOf(from) + 1];
+    // the first section (top) is never the next one, so it has no label in common.json → next.*
+    const next = SECTIONS[SECTIONS.indexOf(from) + 1] as Exclude<SectionId, 'top'> | undefined;
     if (!next) return null;
 
     return (

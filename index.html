@@ -16,11 +16,36 @@
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
+        <!-- How the link looks when shared (WhatsApp, LinkedIn, X…).
+             Once the site has its final address, make the two image links absolute,
+             e.g. https://your-domain/og-image.jpg (some apps ignore relative ones). -->
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Rahaf Fallatah" />
+        <meta property="og:locale" content="ar_SA" />
+        <meta property="og:locale:alternate" content="en_US" />
         <meta property="og:title" content="Rahaf Fallatah · Front-end Developer" />
         <meta property="og:description" content="From the first line all the way to launch: React, TypeScript, Django." />
-        <meta property="og:image" content="/og-image.png" />
+        <meta property="og:image" content="/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Rahaf Fallatah, front-end developer, with her lilac butterfly" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Rahaf Fallatah · Front-end Developer" />
+        <meta name="twitter:description" content="From the first line all the way to launch: React, TypeScript, Django." />
+        <meta name="twitter:image" content="/og-image.jpg" />
+
+        <!-- Who this site is about, for search engines -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Rahaf Fallatah",
+                "alternateName": "رهف فلاته",
+                "jobTitle": "Front-end Developer",
+                "knowsAbout": ["React", "TypeScript", "Django", "PostgreSQL"],
+                "sameAs": ["https://linkedin.com/in/rahaffalatah", "https://github.com/rahaf-af"]
+            }
+        </script>
 
         <!-- Apply the theme (light unless dark was chosen) and the saved language before the first paint (no flash) -->
         <script>

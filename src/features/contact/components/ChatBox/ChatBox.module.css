@@ -25,7 +25,7 @@
     border: 2px solid var(--primary);
     background: var(--primary-soft);
     object-fit: cover;
-    object-position: 30% 20%;
+    object-position: center;
 }
 
 .head b {
@@ -286,7 +286,7 @@
     border: 3px solid var(--primary);
     background: var(--primary-soft);
     object-fit: cover;
-    object-position: 30% 20%;
+    object-position: center;
     animation: pop 0.6s 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
 

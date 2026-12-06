@@ -15,12 +15,18 @@ const META = ['role', 'type', 'languages', 'status'] as const;
 /** /projects/:id: the story of one project, step by step, with its real screens. */
 export function ProjectPage() {
     const { id } = useParams();
-    const { t } = useTranslation('projects');
+    const { t, i18n } = useTranslation('projects');
+    const { t: tCommon } = useTranslation();
     const project = getStoryProject(id);
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'instant' });
     }, [id]);
+
+    // the tab title: «مرصد · رهف فلاته»
+    useEffect(() => {
+        if (project) document.title = `${t(`items.${project.id}.name`)} · ${tCommon('brand')}`;
+    }, [project, t, tCommon, i18n.language]);
 
     if (!project) return <NotFoundPage />;
 

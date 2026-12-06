@@ -1,7 +1,7 @@
 import { Send } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import memoji from '../../../../assets/images/memoji/memoji.webp';
+import memoji from '../../../../assets/images/memoji/memoji-avatar.webp'; // the memoji without the waving hand, face centred
 import { Button } from '../../../../shared/components/Button/Button';
 import { useReducedMotion } from '../../../../shared/hooks/useReducedMotion';
 import { cx } from '../../../../shared/lib/cx';
