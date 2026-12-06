@@ -29,10 +29,6 @@ export function StoryCard({ active, onActivate, onJump }: StoryCardProps) {
                     />
                 </Reveal>
             ))}
-            <span className={styles.hint}>
-                <span className={styles.mouse}>{t('story.hint')}</span>
-                <span className={styles.touch}>{t('story.hintTouch')}</span>
-            </span>
         </article>
     );
 }

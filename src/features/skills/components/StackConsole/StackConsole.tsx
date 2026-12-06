@@ -26,7 +26,6 @@ export function StackConsole({ lines, running, ranOnce, onRun, onClear }: StackC
                     </span>
                     {running ? t('run.running') : ranOnce ? t('run.again') : t('run.start')}
                 </button>
-                <span className={styles.hint}>{t('run.hint')}</span>
                 <span className={styles.term}>
                     <i />
                     console
@@ -47,7 +46,7 @@ export function StackConsole({ lines, running, ranOnce, onRun, onClear }: StackC
                         <i>+{line.time}s</i>
                         {line.layer >= 0 ? (
                             <>
-                                <b style={{ color: SKILL_LAYERS[line.layer].accent }}>{SKILL_LAYERS[line.layer].tag}</b>
+                                <b>{SKILL_LAYERS[line.layer].tag}</b>
                                 <span>{line.text}</span>
                             </>
                         ) : (

@@ -21,13 +21,6 @@
     box-shadow: 0 20px 50px var(--glow);
 }
 
-.num {
-    font: 600 12px var(--font-mono);
-    color: var(--primary-text);
-    text-align: end;
-    direction: ltr;
-}
-
 .viz {
     /* same fixed stage in every card, so all four cards keep one steady size */
     flex: none;

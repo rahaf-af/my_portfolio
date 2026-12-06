@@ -37,8 +37,6 @@ export type LayerId = 'core' | 'frameworks' | 'backend' | 'databases' | 'tools';
 export interface SkillLayer {
     id: LayerId;
     icon: LucideIcon;
-    /** each layer has its own accent color */
-    accent: string;
     /** short tag shown in the console, e.g. «React» */
     tag: string;
     /** title of the little window that holds the live demo */
@@ -52,7 +50,6 @@ export const SKILL_LAYERS: SkillLayer[] = [
     {
         id: 'core',
         icon: Terminal,
-        accent: '#B58CFF',
         tag: 'UI',
         window: 'preview · index.html',
         skills: [
@@ -65,7 +62,6 @@ export const SKILL_LAYERS: SkillLayer[] = [
     {
         id: 'frameworks',
         icon: Laptop,
-        accent: '#5EC8F2',
         tag: 'React',
         window: 'component · LikeButton.tsx',
         skills: [
@@ -79,7 +75,6 @@ export const SKILL_LAYERS: SkillLayer[] = [
     {
         id: 'backend',
         icon: Server,
-        accent: '#F5C77E',
         tag: 'API',
         window: 'request · /api/skills',
         skills: [
@@ -91,7 +86,6 @@ export const SKILL_LAYERS: SkillLayer[] = [
     {
         id: 'databases',
         icon: Database,
-        accent: '#7FD8B8',
         tag: 'DB',
         window: 'psql · skills_db',
         skills: [
@@ -102,7 +96,6 @@ export const SKILL_LAYERS: SkillLayer[] = [
     {
         id: 'tools',
         icon: Wrench,
-        accent: '#FF9EC4',
         tag: 'Git',
         window: 'git · main',
         skills: [

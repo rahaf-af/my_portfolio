@@ -110,6 +110,7 @@
     }
 
     .toast b {
+        color: #c9a8ff;
         padding: 1px 6px;
         border-radius: 5px;
         background: rgba(255, 255, 255, 0.08);

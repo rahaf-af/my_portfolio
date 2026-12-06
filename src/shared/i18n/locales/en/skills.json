@@ -34,7 +34,6 @@
         "start": "Send a request through the stack",
         "running": "Request on its way…",
         "again": "Send it again",
-        "hint": "Try any card, every action is logged here",
         "done": "✓ From the first click to deploy, all with my skills."
     },
     "console": {

@@ -174,7 +174,7 @@ export function SkillBoard() {
             {/* on phones the console is far below: show the last line as a toast while running */}
             {running && last && (
                 <div className={styles.toast} aria-hidden="true">
-                    {last.layer >= 0 && <b style={{ color: SKILL_LAYERS[last.layer].accent }}>{SKILL_LAYERS[last.layer].tag}</b>}
+                    {last.layer >= 0 && <b>{SKILL_LAYERS[last.layer].tag}</b>}
                     <span>{last.text}</span>
                 </div>
             )}

@@ -15,6 +15,7 @@ import './shared/styles/global.css';
 import './shared/i18n';
 import { AppProviders } from './app/providers/AppProviders';
 import { router } from './app/router';
+import { hideSplash } from './app/splash/hideSplash';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
@@ -23,3 +24,5 @@ createRoot(document.getElementById('root')!).render(
         </AppProviders>
     </StrictMode>,
 );
+
+hideSplash();

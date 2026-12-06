@@ -33,26 +33,6 @@
     line-height: 1.75;
 }
 
-.hint {
-    margin-top: auto;
-    font-size: 13px;
-    color: var(--faint);
-}
-
-.touch {
-    display: none;
-}
-
-@media (hover: none) {
-    .mouse {
-        display: none;
-    }
-
-    .touch {
-        display: inline;
-    }
-}
-
 @media (max-width: 1100px) {
     .story {
         grid-row: auto;

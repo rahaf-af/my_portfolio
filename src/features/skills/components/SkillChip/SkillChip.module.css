@@ -15,13 +15,19 @@
 }
 
 .chip:hover {
-    border-color: color-mix(in srgb, var(--c) 55%, transparent);
+    border-color: var(--border-strong);
     transform: translateY(-2px);
 }
 
 .chip svg {
     width: 14px;
     height: 14px;
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+/* logos stay grey (calm), and show their own color on hover */
+.chip:hover svg {
     color: var(--c);
 }
 
@@ -57,9 +63,5 @@
 }
 
 .dots i.on {
-    background: var(--c);
-}
-
-:global(html:not(.light)) .dots i.on {
-    filter: brightness(1.3);
+    background: var(--primary);
 }

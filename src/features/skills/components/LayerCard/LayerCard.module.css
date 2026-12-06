@@ -1,4 +1,6 @@
 .card {
+    /* one calm accent for every layer: the brand purple */
+    --a: var(--primary);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -18,19 +20,7 @@
         box-shadow 0.4s;
 }
 
-/* each layer's color: a glow in the corner and a thin line on top */
-.card::before {
-    content: '';
-    position: absolute;
-    top: -70px;
-    inset-inline-end: -40px;
-    width: 240px;
-    height: 200px;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--a) 22%, transparent), transparent);
-    pointer-events: none;
-}
-
+/* a thin line on top, lit only while the card is working */
 .card::after {
     content: '';
     position: absolute;
@@ -39,7 +29,12 @@
     height: 2px;
     border-radius: 2px;
     background: linear-gradient(90deg, transparent, var(--a), transparent);
-    opacity: 0.75;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.active::after {
+    opacity: 0.9;
 }
 
 .card:hover {
@@ -78,7 +73,7 @@
 }
 
 .done {
-    box-shadow: 0 0 0 1.5px color-mix(in srgb, #7fd8b8 65%, transparent);
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--primary) 55%, transparent);
 }
 
 .dimmed {
@@ -134,16 +129,6 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-.head em {
-    margin-inline-start: auto;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--a) 14%, transparent);
-    color: var(--a);
-    font: 700 13px var(--font-mono);
-    font-style: normal;
 }
 
 /* the little window that holds the demo */

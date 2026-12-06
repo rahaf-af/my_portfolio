@@ -77,15 +77,6 @@
     }
 }
 
-.hint {
-    min-width: 0;
-    color: #8a7fa0;
-    font-size: 13px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
 .term {
     margin-inline-start: auto;
     display: inline-flex;
@@ -146,6 +137,7 @@
     padding: 1px 6px;
     border-radius: 5px;
     background: rgba(255, 255, 255, 0.06);
+    color: #c9a8ff;
     font-weight: 600;
 }
 
@@ -175,11 +167,7 @@
         justify-content: center;
     }
 
-    .hint {
-        display: none;
-    }
-
-    .log {
+        .log {
         height: auto;
         min-height: 72px;
     }

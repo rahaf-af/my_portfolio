@@ -2,14 +2,14 @@
    The same rhythm between all sections. */
 .chapter {
     position: relative;
-    padding-block: var(--space-5) var(--space-4);
+    padding-block: var(--space-8) var(--space-6);
 }
 
 .label {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
     font: 500 13px var(--font-mono);
     color: var(--primary-text);
     direction: ltr;
