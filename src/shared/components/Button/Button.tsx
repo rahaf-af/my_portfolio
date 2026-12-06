@@ -15,11 +15,12 @@ interface CommonProps {
     children: ReactNode;
 }
 
-function classes(variant: Variant, size: Size, extra?: string) {
+/** the button look, for other elements that should look like a button (e.g. a router <Link>) */
+export function buttonClassName(variant: Variant = 'primary', size: Size = 'md', extra?: string) {
     return cx(styles.btn, styles[variant], size === 'lg' && styles.lg, extra);
 }
 
-function Content({ icon, chipIcon, children }: Pick<CommonProps, 'icon' | 'chipIcon' | 'children'>) {
+export function ButtonContent({ icon, chipIcon, children }: Pick<CommonProps, 'icon' | 'chipIcon' | 'children'>) {
     return (
         <>
             {icon}
@@ -44,10 +45,10 @@ export function Button({
     ...rest
 }: CommonProps & ButtonHTMLAttributes<HTMLButtonElement>) {
     return (
-        <button type={type} className={classes(variant, size, className)} {...rest}>
-            <Content icon={icon} chipIcon={chipIcon}>
+        <button type={type} className={buttonClassName(variant, size, className)} {...rest}>
+            <ButtonContent icon={icon} chipIcon={chipIcon}>
                 {children}
-            </Content>
+            </ButtonContent>
         </button>
     );
 }
@@ -62,10 +63,10 @@ export function LinkButton({
     ...rest
 }: CommonProps & AnchorHTMLAttributes<HTMLAnchorElement>) {
     return (
-        <a className={classes(variant, size, className)} {...rest}>
-            <Content icon={icon} chipIcon={chipIcon}>
+        <a className={buttonClassName(variant, size, className)} {...rest}>
+            <ButtonContent icon={icon} chipIcon={chipIcon}>
                 {children}
-            </Content>
+            </ButtonContent>
         </a>
     );
 }
