@@ -17,4 +17,5 @@ export const GREETINGS: Greeting[] = [
 
 /** How long the bubble stays: longer when it has a button to press */
 export const BUBBLE_MS = { plain: 2600, withAction: 5000 } as const;
-export const FIRST_GREETING_DELAY = 2300;
+/** the first hello, counted from the moment the boot command finishes (she has just appeared) */
+export const FIRST_GREETING_DELAY = 900;

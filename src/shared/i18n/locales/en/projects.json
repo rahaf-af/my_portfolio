@@ -29,7 +29,7 @@
         "lavendra": {
             "name": "Lavendra",
             "type": "In progress",
-            "desc": "A platform that makes booking appointments at women's salons easy. I'm building it on my own, and it's still on its way.",
+            "desc": "A platform to manage women's salons and book their appointments, with secure authentication and a database designed to grow. I'm building it on my own, from the interface to the server, and it's still on its way.",
             "chips": {
                 "c1": "",
                 "c2": "",

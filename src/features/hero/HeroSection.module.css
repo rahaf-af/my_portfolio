@@ -73,14 +73,19 @@
     justify-content: center;
 }
 
-/* choreography: each block appears after the name */
+/* choreography, once the boot command is typed:
+   memoji first (.first) → the name (HeroName, from 600ms) → each block after it (from 1100ms) */
 .after {
     opacity: 0;
     transform: translateY(16px);
     transition:
         opacity 0.8s var(--ease),
         transform 0.8s var(--ease);
-    transition-delay: calc(var(--s) * 120ms + 700ms);
+    transition-delay: calc(var(--s) * 120ms + 1100ms);
+}
+
+.after.first {
+    transition-delay: 100ms;
 }
 
 .ready .after {

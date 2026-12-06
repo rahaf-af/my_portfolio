@@ -42,14 +42,15 @@ export function Memoji({ ready }: MemojiProps) {
         );
     }, [wave]);
 
-    // first hello, a moment after the page opens
+    // first hello: a moment after she has appeared (right after the boot command)
     useEffect(() => {
+        if (!ready) return;
         const timer = window.setTimeout(sayHi, reduce ? 0 : FIRST_GREETING_DELAY);
         return () => {
             window.clearTimeout(timer);
             window.clearTimeout(hideTimer.current);
         };
-    }, [sayHi, reduce]);
+    }, [ready, sayHi, reduce]);
 
     const greeting = GREETINGS[bubble.index];
 
