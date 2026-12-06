@@ -2,7 +2,8 @@ import { Award, Clock, Flag, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { CountUp } from '../../../../shared/components/CountUp/CountUp';
 import { Reveal } from '../../../../shared/components/Reveal/Reveal';
-import { CERTIFICATES_COUNT, JOURNEY, START_YEAR } from '../../data/journey';
+import { CERTIFICATES } from '../../../certificates/data/certificates';
+import { JOURNEY, START_YEAR } from '../../data/journey';
 import styles from './JourneyStats.module.css';
 
 interface Stat {
@@ -18,7 +19,7 @@ export function JourneyStats() {
     const stats: Stat[] = [
         { id: 'stations', icon: Flag, value: JOURNEY.length },
         { id: 'years', icon: Clock, value: new Date().getFullYear() - START_YEAR, suffix: '+' },
-        { id: 'certificates', icon: Award, value: CERTIFICATES_COUNT },
+        { id: 'certificates', icon: Award, value: CERTIFICATES.length },
     ];
 
     return (

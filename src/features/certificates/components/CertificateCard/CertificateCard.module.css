@@ -1,0 +1,194 @@
+/* paper is paper: the same warm white in both themes */
+.card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.414;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: #fffdf9;
+    color: #1b1523;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(0, 0, 0, 0.04);
+    opacity: 0;
+    transform: translateY(30px) rotate(var(--r));
+    transition:
+        transform 0.55s cubic-bezier(0.2, 1.1, 0.3, 1),
+        box-shadow 0.4s,
+        opacity 0.6s,
+        filter 0.4s;
+}
+
+:global(html.light) .card {
+    box-shadow:
+        0 24px 50px rgba(60, 30, 110, 0.16),
+        0 0 0 1px rgba(60, 30, 110, 0.06);
+}
+
+/* the parent adds .in when the row comes into view; cards land one after another */
+:global(.in) .card {
+    opacity: 1;
+    transform: rotate(var(--r));
+    transition-delay: calc(var(--o) * 110ms);
+}
+
+:global(.in.settled) .card {
+    transition-delay: 0s;
+}
+
+.card:hover,
+.card:focus-visible {
+    z-index: 10;
+    transform: translateY(-14px) rotate(0) scale(1.04);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.ribbon {
+    position: absolute;
+    top: -1px;
+    inset-inline-start: 22px;
+    width: 26px;
+    height: 40px;
+    background: linear-gradient(#b58cff, #7b3fd1);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.inner {
+    position: absolute;
+    inset: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 22px;
+    border: 1px solid #e3d8f0;
+    border-radius: 8px;
+}
+
+.inner::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid #efe7f8;
+    border-radius: 5px;
+}
+
+.seal {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 6px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #c9a8ff, #7b3fd1);
+    box-shadow: 0 0 0 4px #f1e9fb;
+    color: #fff;
+    font: 700 15px var(--font-mono);
+    direction: ltr;
+}
+
+.inner small {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #8b7f99;
+}
+
+.inner b {
+    font-size: 20px;
+    line-height: 1.4;
+    color: #3d1f73;
+}
+
+.issuer {
+    font-size: 14px;
+    color: #5e546b;
+}
+
+.foot {
+    position: absolute;
+    bottom: 14px;
+    inset-inline: 22px;
+    display: flex;
+    justify-content: space-between;
+    font: 12px var(--font-mono);
+    color: #9a8fa8;
+    direction: ltr;
+}
+
+@media (max-width: 1200px) {
+    .inner {
+        gap: 4px;
+        padding: 16px;
+    }
+
+    .seal {
+        width: 44px;
+        height: 44px;
+        font-size: 13px;
+    }
+
+    .inner b {
+        font-size: 16px;
+    }
+
+    .issuer {
+        font-size: 12px;
+    }
+
+    .inner small {
+        font-size: 10px;
+    }
+
+    .foot {
+        font-size: 10.5px;
+    }
+}
+
+/* phones: a deck, one card on top, the next ones peeking out behind it */
+@media (max-width: 900px) {
+    .card,
+    :global(.in) .card {
+        grid-area: deck;
+        justify-self: center;
+        max-width: 420px;
+        opacity: 1;
+        z-index: calc(10 - var(--k));
+        filter: brightness(calc(1 - var(--k) * 0.12));
+        transform: translateY(calc(var(--k) * 14px)) scale(calc(1 - var(--k) * 0.06)) rotate(calc(var(--k) * -2deg));
+        transition-delay: 0s;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+        transform: none;
+    }
+
+    .under {
+        pointer-events: none;
+    }
+
+    .hidden,
+    :global(.in) .hidden {
+        opacity: 0;
+    }
+
+    .inner b {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+}

@@ -27,6 +27,3 @@ export const JOURNEY: JourneyEntry[] = [
 
 /** The year the journey started (first stop). Used for the start flag and the years stat. */
 export const START_YEAR = Number(JOURNEY[0].start.slice(0, 4));
-
-/** Shown in the stats row. Will come from the certificates section once it is built. */
-export const CERTIFICATES_COUNT = 4;

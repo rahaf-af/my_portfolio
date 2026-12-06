@@ -29,3 +29,8 @@ export function formatMonthRange(start: string, end: string): string {
     if (a.getFullYear() === b.getFullYear()) return `${MONTH_ONLY.format(a)} → ${MONTH.format(b)}`;
     return `${MONTH.format(a)} → ${MONTH.format(b)}`;
 }
+
+/** '2025-05' → «مايو ٢٠٢٥» / «May 2025»: in the reader's language (Gregorian calendar, local digits). */
+export function formatMonthLong(value: string, language: Language): string {
+    return new Intl.DateTimeFormat(`${LOCALE[language]}-u-ca-gregory`, { month: 'long', year: 'numeric' }).format(parseMonth(value));
+}

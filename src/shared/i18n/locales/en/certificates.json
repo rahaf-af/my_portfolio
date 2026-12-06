@@ -1,0 +1,43 @@
+{
+    "title": {
+        "lead": "My certificates:",
+        "soft": "stops where I built myself."
+    },
+    "card": {
+        "kind": "Certificate of completion",
+        "awardedTo": "Awarded to",
+        "name": "Rahaf Fallatah",
+        "open": "View certificate: {{name}}"
+    },
+    "station": "{{ordinal}} stop",
+    "ordinals": {
+        "o1": "First",
+        "o2": "Second",
+        "o3": "Third",
+        "o4": "Fourth",
+        "o5": "Fifth",
+        "o6": "Sixth"
+    },
+    "deck": {
+        "prev": "Previous certificate",
+        "next": "Next certificate"
+    },
+    "items": {
+        "tuwaiqBootcamp": {
+            "name": "Full-stack web development bootcamp",
+            "issuer": "Tuwaiq Academy"
+        },
+        "tuwaiqReact": {
+            "name": "Front-end development with React",
+            "issuer": "Tuwaiq Academy"
+        },
+        "sda": {
+            "name": "Software Engineering",
+            "issuer": "SDA × General Assembly"
+        },
+        "techwin": {
+            "name": "Front-end development",
+            "issuer": "TechWin"
+        }
+    }
+}
