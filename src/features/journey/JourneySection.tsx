@@ -9,7 +9,7 @@ export function JourneySection() {
     const { t } = useTranslation('journey');
 
     return (
-        <Section id="journey" number="03" file="git log --graph">
+        <Section id="journey" number="03" file="~/journey · git log">
             <h2 className={styles.title}>
                 <Reveal as="div">{t('title.lead')}</Reveal>
                 <Reveal as="div" delay={1} className={styles.soft}>
