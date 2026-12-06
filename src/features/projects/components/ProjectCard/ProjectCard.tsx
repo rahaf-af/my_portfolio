@@ -3,7 +3,6 @@ import { useEffect, useState, type CSSProperties, type PointerEvent, type Ref } 
 import { SiGithub } from 'react-icons/si';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { useSectionLink } from '../../../../app/layout/hooks/useSectionLink';
 import { buttonClassName, ButtonContent } from '../../../../shared/components/Button/Button';
 import { useInView } from '../../../../shared/hooks/useInView';
 import { cx } from '../../../../shared/lib/cx';
@@ -27,7 +26,6 @@ const CHIP_KEYS = ['c1', 'c2', 'c3'] as const;
 /** One project on its own dark stage: the words on one side, the product in a tilted browser on the other. */
 export function ProjectCard({ project, index, total, ref }: ProjectCardProps) {
     const { t } = useTranslation('projects');
-    const onSectionClick = useSectionLink();
     const { ref: viewRef, inView } = useInView<HTMLElement>({ once: false, threshold: 0.35, rootMargin: '0px' });
     const [shown, setShown] = useState(false);
     const { id } = project;
@@ -112,11 +110,6 @@ export function ProjectCard({ project, index, total, ref }: ProjectCardProps) {
                         </a>
                     )}
                     {project.status === 'wip' && <span className={styles.soon}>{t('actions.soon')}</span>}
-                    {project.status === 'next' && (
-                        <a href="/#contact" onClick={onSectionClick('contact')} className={buttonClassName('primary', 'lg', styles.story)}>
-                            <ButtonContent chipIcon={<ArrowLeft className={styles.flip} />}>{t('actions.talk')}</ButtonContent>
-                        </a>
-                    )}
                 </div>
             </div>
 

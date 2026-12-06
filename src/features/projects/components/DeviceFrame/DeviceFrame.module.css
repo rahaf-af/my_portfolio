@@ -118,59 +118,9 @@
     }
 }
 
-/* the spot for the next project */
-.ghost {
-    border: 1.5px dashed rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.02);
-    box-shadow: none;
-}
-
-.ghost .screen {
-    background: transparent;
-}
-
-.next {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 18px);
-}
-
-.next code {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font: 16px var(--font-mono);
-    color: rgba(255, 255, 255, 0.6);
-    direction: ltr;
-    white-space: nowrap;
-}
-
-.next b {
-    color: #c9a8ff;
-    font-weight: 500;
-}
-
-.next i {
-    display: inline-block;
-    width: 9px;
-    height: 1.1em;
-    margin-left: 4px;
-    vertical-align: -3px;
-    background: #c9a8ff;
-    animation: caret 1s steps(1) infinite;
-}
-
-@keyframes caret {
-    50% {
-        opacity: 0;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .shots,
-    .wip span,
-    .next i {
+    .wip span {
         animation: none;
     }
 }
@@ -213,26 +163,4 @@
 :global(html.light) .url {
     background: rgba(60, 30, 110, 0.06);
     color: #5e546b;
-}
-
-:global(html.light) .ghost {
-    border-color: rgba(60, 30, 110, 0.25);
-    background: transparent;
-    box-shadow: none;
-}
-
-:global(html.light) .next {
-    background: repeating-linear-gradient(135deg, rgba(60, 30, 110, 0.05) 0 2px, transparent 2px 18px);
-}
-
-:global(html.light) .next code {
-    color: #5e546b;
-}
-
-:global(html.light) .next b {
-    color: #7b3fd1;
-}
-
-:global(html.light) .next i {
-    background: #7b3fd1;
 }

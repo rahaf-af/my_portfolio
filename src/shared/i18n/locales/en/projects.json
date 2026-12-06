@@ -5,15 +5,13 @@
     },
     "status": {
         "live": "Live",
-        "wip": "Building…",
-        "next": "Queued"
+        "wip": "Building…"
     },
     "actions": {
         "story": "Project story",
         "live": "Live site",
         "github": "GitHub",
-        "soon": "● coming soon",
-        "talk": "Let's talk about it"
+        "soon": "● coming soon"
     },
     "items": {
         "marsad": {
@@ -30,16 +28,6 @@
             "name": "Lavendra",
             "type": "In progress",
             "desc": "A platform to manage women's salons and book their appointments, with secure authentication and a database designed to grow. I'm building it on my own, from the interface to the server, and it's still on its way.",
-            "chips": {
-                "c1": "",
-                "c2": "",
-                "c3": ""
-            }
-        },
-        "next": {
-            "name": "Spot reserved",
-            "type": "The next project",
-            "desc": "Have an idea worth building? It could be here.",
             "chips": {
                 "c1": "",
                 "c2": "",

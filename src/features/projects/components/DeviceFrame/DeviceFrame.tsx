@@ -2,7 +2,6 @@ import { Globe } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useReducedMotion } from '../../../../shared/hooks/useReducedMotion';
-import { cx } from '../../../../shared/lib/cx';
 import { hostOf, type Project } from '../../data/projects';
 import styles from './DeviceFrame.module.css';
 
@@ -18,7 +17,7 @@ export function DeviceFrame({ project, playing }: DeviceFrameProps) {
     const { t } = useTranslation('projects');
     const reduce = useReducedMotion();
     const video = useRef<HTMLVideoElement>(null);
-    const { media, status } = project;
+    const { media } = project;
     const name = t(`items.${project.id}.name`);
 
     // the recording plays only while the card is on screen (and motion is allowed)
@@ -41,30 +40,21 @@ export function DeviceFrame({ project, playing }: DeviceFrameProps) {
                 ))}
             </div>
         );
-    } else if (status === 'wip') {
+    } else {
         screen = (
             <div className={styles.wip} aria-hidden="true">
                 <b>{project.word.charAt(0) + project.word.slice(1).toLowerCase()}</b>
                 <span />
             </div>
         );
-    } else {
-        screen = (
-            <div className={styles.next} aria-hidden="true">
-                <code>
-                    <b>$</b> git checkout -b next-project
-                    <i />
-                </code>
-            </div>
-        );
     }
 
     return (
-        <div className={cx(styles.device, status === 'next' && styles.ghost)}>
+        <div className={styles.device}>
             <div className={styles.bar}>
                 <span className={styles.url}>
                     <Globe aria-hidden="true" />
-                    {status === 'next' ? 'next-project' : hostOf(project)}
+                    {hostOf(project)}
                 </span>
             </div>
             <div className={styles.screen} style={{ '--ratio': media?.ratio ?? 1.6 } as CSSProperties}>
