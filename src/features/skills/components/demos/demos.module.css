@@ -1,0 +1,390 @@
+/* shared bits */
+.code {
+    display: block;
+    font: 12.5px/1.7 var(--font-mono);
+    color: var(--muted);
+    direction: ltr;
+    text-align: left;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.line {
+    display: block;
+}
+
+.prop {
+    color: #7fd8b8;
+}
+
+.val {
+    color: #f5c77e;
+}
+
+.key {
+    color: #c9a8ff;
+}
+
+.ok {
+    color: #7fd8b8;
+}
+
+.muted {
+    color: var(--faint);
+}
+
+/* a small action button that sits at the end of a demo's first line */
+.action {
+    flex: none;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--a) 45%, var(--border));
+    background: var(--raised);
+    color: var(--text);
+    font: 600 12px var(--font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        transform 0.15s;
+}
+
+.action:hover {
+    background: color-mix(in srgb, var(--a) 14%, var(--raised));
+}
+
+.action:active {
+    transform: scale(0.96);
+}
+
+/* 1 · CSS */
+.css {
+    height: 100%;
+    display: flex;
+    gap: var(--space-4);
+}
+
+.stage {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%),
+        repeating-linear-gradient(0deg, transparent 0 19px, var(--border) 19px 20px),
+        repeating-linear-gradient(90deg, transparent 0 19px, var(--border) 19px 20px);
+}
+
+.demoBtn {
+    height: 46px;
+    padding: 0 22px;
+    border: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: var(--raised);
+    color: var(--text);
+    font: 700 15px var(--font-sans);
+    cursor: pointer;
+    transition:
+        border-radius 0.5s var(--ease),
+        background 0.5s,
+        box-shadow 0.5s,
+        transform 0.3s,
+        color 0.5s;
+}
+
+.radius {
+    border-radius: 16px;
+}
+
+.gradient {
+    background: linear-gradient(135deg, #b58cff, #ff9ec4);
+    color: #16101f;
+    border-color: transparent;
+}
+
+.shadow {
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--primary) 50%, transparent);
+}
+
+.motion {
+    animation: bob 1.6s ease-in-out infinite;
+}
+
+.press:not(.motion) {
+    animation: press 0.35s ease;
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-6px) scale(1.03);
+    }
+}
+
+@keyframes press {
+    50% {
+        transform: scale(0.9);
+    }
+}
+
+.side {
+    width: 46%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    direction: ltr;
+}
+
+.chips button {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--raised);
+    color: var(--muted);
+    font: 500 12px var(--font-mono);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chips button.on {
+    background: color-mix(in srgb, var(--a) 16%, var(--raised));
+    border-color: color-mix(in srgb, var(--a) 50%, transparent);
+    color: var(--text);
+}
+
+/* 2 · React */
+.react {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.component {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 14px;
+    border: 1px dashed color-mix(in srgb, var(--a) 40%, var(--border));
+}
+
+.tag {
+    font: 500 12px var(--font-mono);
+    color: #7fc8f8;
+    direction: ltr;
+}
+
+.like {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--raised);
+    color: var(--text);
+    font: 700 19px var(--font-mono);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.like:active {
+    transform: scale(0.95);
+}
+
+.like svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #ff6b9a;
+    stroke-width: 2;
+}
+
+.liked svg {
+    fill: #ff6b9a;
+    animation: pop 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes pop {
+    50% {
+        transform: scale(1.35);
+    }
+}
+
+/* 3 · API */
+.api,
+.db {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.request,
+.query {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    direction: ltr;
+    font: 12.5px var(--font-mono);
+}
+
+.method {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: color-mix(in srgb, #7fd8b8 18%, transparent);
+    color: #7fd8b8;
+    font-weight: 700;
+}
+
+.url {
+    flex: 1;
+    min-width: 0;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.response {
+    flex: 1;
+    margin: 0;
+    font: 12px/1.65 var(--font-mono);
+    color: var(--muted);
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+    overflow: hidden;
+}
+
+/* 4 · Databases */
+.query code {
+    flex: 1;
+    min-width: 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.query b {
+    color: #c9a8ff;
+    font-weight: 600;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 12px var(--font-mono);
+    direction: ltr;
+}
+
+.table td {
+    padding: 2px 8px;
+    border-bottom: 1px dashed var(--border);
+    color: var(--text);
+}
+
+.table td:last-child {
+    color: #f5c77e;
+    text-align: right;
+}
+
+.table tr {
+    animation: rowIn 0.4s var(--ease) both;
+}
+
+@keyframes rowIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+}
+
+/* 5 · Git */
+.git {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gitTop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    direction: ltr;
+}
+
+.gitTop svg {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    overflow: visible;
+}
+
+.trunk {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 2;
+}
+
+.branch {
+    stroke: var(--pink);
+}
+
+.gitTop circle {
+    fill: var(--sunken);
+    stroke: var(--a);
+    stroke-width: 2.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dotIn 0.45s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+}
+
+.gitTop circle.branchDot {
+    stroke: var(--pink);
+}
+
+@keyframes dotIn {
+    from {
+        transform: scale(0);
+    }
+}
+
+.gitLog {
+    font: 12px/1.7 var(--font-mono);
+    color: var(--muted);
+    direction: ltr;
+    text-align: left;
+}
+
+.gitLog b {
+    color: var(--amber);
+    font-weight: 500;
+}
+
+@media (max-width: 900px) {
+    .css {
+        flex-direction: column;
+    }
+
+    .stage {
+        min-height: 110px;
+    }
+
+    .side {
+        width: auto;
+    }
+}

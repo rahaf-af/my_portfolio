@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { AboutSection } from '../../features/about/AboutSection';
 import { HeroSection } from '../../features/hero/HeroSection';
 import { JourneySection } from '../../features/journey/JourneySection';
+import { SkillsSection } from '../../features/skills/SkillsSection';
 
 /** The one-page portfolio. Each section is its own feature, added in order. */
 export function HomePage() {
@@ -20,6 +21,7 @@ export function HomePage() {
             <HeroSection />
             <AboutSection />
             <JourneySection />
+            <SkillsSection />
         </>
     );
 }

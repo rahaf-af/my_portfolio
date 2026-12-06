@@ -1,0 +1,65 @@
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 60%, var(--raised));
+    font-size: 12px;
+    font-weight: 600;
+    direction: ltr;
+    transition:
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.chip:hover {
+    border-color: color-mix(in srgb, var(--c) 55%, transparent);
+    transform: translateY(-2px);
+}
+
+.chip svg {
+    width: 14px;
+    height: 14px;
+    color: var(--c);
+}
+
+/* brand colors are tuned for light backgrounds: lift them a little on dark */
+:global(html:not(.light)) .chip svg {
+    filter: brightness(1.25);
+}
+
+.dots {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 1.5px;
+    height: 10px;
+}
+
+/* three rising bars, like a signal: one = beginner, three = advanced */
+.dots i {
+    width: 2.5px;
+    border-radius: 1px;
+    background: var(--border-strong);
+}
+
+.dots i:nth-child(1) {
+    height: 4px;
+}
+
+.dots i:nth-child(2) {
+    height: 7px;
+}
+
+.dots i:nth-child(3) {
+    height: 10px;
+}
+
+.dots i.on {
+    background: var(--c);
+}
+
+:global(html:not(.light)) .dots i.on {
+    filter: brightness(1.3);
+}
