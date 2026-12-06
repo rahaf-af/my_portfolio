@@ -22,12 +22,6 @@
 .chip svg {
     width: 14px;
     height: 14px;
-    color: var(--muted);
-    transition: color 0.2s;
-}
-
-/* logos stay grey (calm), and show their own color on hover */
-.chip:hover svg {
     color: var(--c);
 }
 

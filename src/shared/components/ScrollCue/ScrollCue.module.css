@@ -4,7 +4,7 @@
     align-items: center;
     gap: var(--space-2);
     width: max-content;
-    margin: var(--space-8) auto 0;
+    margin: var(--space-7) auto 0;
     color: var(--faint);
     text-decoration: none;
     transition: color 0.3s;
@@ -23,7 +23,7 @@
 .line {
     position: relative;
     width: 1.5px;
-    height: 56px;
+    height: 40px;
     overflow: hidden;
     border-radius: 2px;
     background: linear-gradient(var(--border), transparent);
