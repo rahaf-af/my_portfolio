@@ -1,0 +1,52 @@
+{
+    "title": {
+        "lead": "My skills:",
+        "soft": "every skill here, I've built something real with it."
+    },
+    "layers": {
+        "core": {
+            "name": "Front-end core",
+            "sub": "What users see: the base of every interface"
+        },
+        "frameworks": {
+            "name": "Front-end frameworks",
+            "sub": "What makes building faster and nicer"
+        },
+        "backend": {
+            "name": "Server & APIs",
+            "sub": "What runs behind the interface"
+        },
+        "databases": {
+            "name": "Databases",
+            "sub": "Where the data lives"
+        },
+        "tools": {
+            "name": "Tools",
+            "sub": "With me on every project"
+        }
+    },
+    "levels": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+    },
+    "run": {
+        "start": "Send a request through the stack",
+        "running": "Request on its way…",
+        "again": "Send it again",
+        "done": "✓ From the first click to deploy, all with my skills."
+    },
+    "console": {
+        "clear": "clear",
+        "ready": "npm run dev · ready, waiting for you…"
+    },
+    "demo": {
+        "button": "Start a project",
+        "like": "Like",
+        "send": "Send ↗",
+        "run": "Run ▶",
+        "sendHint": "// press «Send»",
+        "gitHint": "// every click = a commit",
+        "again": "↺ Again"
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "meta": {
+        "title": "رهف فلاته · مطوّرة واجهات أمامية",
+        "description": "رهف فلاته، مطوّرة واجهات أمامية تبني بعقلية Full Stack: React و TypeScript و Django."
+    },
+    "brandFirst": "رهف",
+    "brandLast": "فلاته",
+    "brand": "رهف فلاته",
+    "nav": {
+        "label": "أقسام الصفحة",
+        "top": "البداية",
+        "about": "عنّي",
+        "journey": "رحلتي",
+        "skills": "مهاراتي",
+        "projects": "أعمالي",
+        "certificates": "شهاداتي",
+        "contact": "تواصل"
+    },
+    "header": {
+        "toLight": "الوضع الفاتح",
+        "toDark": "الوضع الداكن",
+        "switchLanguage": "Switch to English",
+        "otherLanguage": "EN"
+    },
+    "actions": {
+        "close": "إغلاق"
+    },
+    "notFound": {
+        "code": "404",
+        "title": "هذه الصفحة ضاعت في الطريق",
+        "text": "الرابط غير صحيح أو الصفحة انتقلت لمكان آخر.",
+        "back": "عُد إلى الرئيسية"
+    },
+    "next": {
+        "about": "تعرّف عليّ",
+        "journey": "شاهد رحلتي",
+        "skills": "اكتشف مهاراتي",
+        "projects": "شاهد أعمالي",
+        "certificates": "شهاداتي",
+        "contact": "لنتحدّث"
+    },
+    "footer": {
+        "text": "© {{year}} رهف فلاته · صُمّمت وبُنيت بيدي"
+    }
+}

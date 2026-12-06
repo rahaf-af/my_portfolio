@@ -1,0 +1,51 @@
+{
+    "title": {
+        "lead": "My journey:",
+        "soft": "branches that merged into one road."
+    },
+    "stats": {
+        "stations": "stops",
+        "years": "years with code",
+        "certificates": "certificates"
+    },
+    "start": "Start · {{year}}",
+    "compass": {
+        "label": "Compass: go to the next stop",
+        "start": "Start the journey ↓",
+        "station": "Stop {{n}} of {{total}}",
+        "arrived": "You made it! ✕",
+        "tapStart": "Tap to start the journey",
+        "mobileStation": "Stop {{n}} · {{name}}",
+        "mobileArrived": "You made it! What's next?"
+    },
+    "finish": {
+        "title": "The next stop?",
+        "text": "Maybe it's with you."
+    },
+    "entries": {
+        "uqu": {
+            "title": "Bachelor's degree",
+            "place": "Umm Al-Qura University",
+            "short": "UQU",
+            "text": "The beginning: information systems fundamentals, and my first steps in programming."
+        },
+        "tuwaiq": {
+            "title": "Full-stack web development bootcamp",
+            "place": "Tuwaiq Academy",
+            "short": "Tuwaiq",
+            "text": "Front-end and back-end fundamentals in a fast-paced setting, wrapped up with the Lafesta project."
+        },
+        "sda": {
+            "title": "Software Engineering",
+            "place": "SDA × General Assembly",
+            "short": "SDA",
+            "text": "An intensive program building complete web apps. This is where I truly fell in love with programming, and I wrapped it up with the Aniverse project."
+        },
+        "techwin": {
+            "title": "Front-end Developer",
+            "place": "TechWin · Startup",
+            "short": "TechWin",
+            "text": "Worked with the team on the interfaces of the «Maqas» platform, from design to launch. The best experience I've had: speed, real impact, and learning every day."
+        }
+    }
+}

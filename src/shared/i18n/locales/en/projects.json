@@ -1,0 +1,97 @@
+{
+    "title": {
+        "lead": "My work.",
+        "soft": "Hover over a project to see it, and open what interests you."
+    },
+    "status": {
+        "live": "Live",
+        "wip": "Building…",
+        "next": "Queued"
+    },
+    "actions": {
+        "story": "Project story",
+        "live": "Live site",
+        "github": "GitHub",
+        "soon": "● coming soon",
+        "talk": "Let's talk about it"
+    },
+    "items": {
+        "marsad": {
+            "name": "Marsad",
+            "type": "Interactive data dashboard",
+            "desc": "The Saudi labor market in numbers, clear enough for everyone: unemployment, employment, wages and women's participation in every region, with a data explorer for researchers.",
+            "chips": {
+                "c1": "عربي · English",
+                "c2": "Dark & light mode",
+                "c3": "Export Excel · CSV · JSON"
+            }
+        },
+        "lavendra": {
+            "name": "Lavendra",
+            "type": "In progress",
+            "desc": "A platform that makes booking appointments at women's salons easy. I'm building it on my own, and it's still on its way.",
+            "chips": {
+                "c1": "",
+                "c2": "",
+                "c3": ""
+            }
+        },
+        "next": {
+            "name": "Spot reserved",
+            "type": "The next project",
+            "desc": "Have an idea worth building? It could be here.",
+            "chips": {
+                "c1": "",
+                "c2": "",
+                "c3": ""
+            }
+        }
+    },
+    "story": {
+        "back": "All work",
+        "backBottom": "Back to all work",
+        "prev": "Previous",
+        "next": "Next",
+        "steps": "Story steps",
+        "meta": {
+            "role": "Role",
+            "type": "Type",
+            "languages": "Languages",
+            "status": "Status"
+        },
+        "marsad": {
+            "subtitle": "The Saudi labor market in numbers, clear enough for everyone.",
+            "role": "Full design & development",
+            "type": "Interactive data dashboard",
+            "languages": "عربي · English",
+            "status": "Live",
+            "steps": {
+                "s1": {
+                    "tab": "The idea",
+                    "title": "The whole picture, at a glance.",
+                    "text": "Labor market data is published in huge tables that are hard to read. In Marsad, one page brings together unemployment, employment, wages and women's participation, in words anyone understands."
+                },
+                "s2": {
+                    "tab": "Filters",
+                    "title": "Pick what matters, the numbers follow.",
+                    "text": "Every page filters by nationality, gender and period, and the indicators and charts update in the same instant."
+                },
+                "s3": {
+                    "tab": "Women",
+                    "title": "A story worth its own page.",
+                    "text": "A page dedicated to women in the labor market: participation, unemployment and sectors, compared with men since 2021."
+                },
+                "s4": {
+                    "tab": "For researchers",
+                    "title": "Pick, compare, export.",
+                    "text": "A data explorer with clear steps that works on phones too, and exports Excel, CSV and JSON. Every choice is saved in the link, so you can share it."
+                },
+                "s5": {
+                    "tab": "Transparency",
+                    "title": "Where do the numbers come from?",
+                    "text": "A page that explains the data source and its limits clearly, because a number without a source can't be trusted."
+                }
+            }
+        }
+    }
+}

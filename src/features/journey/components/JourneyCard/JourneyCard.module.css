@@ -1,0 +1,142 @@
+.card {
+    position: relative;
+    width: 36%;
+    padding: var(--space-5) 26px;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    opacity: 0.35;
+    transform: translateY(18px) scale(0.98);
+    transition:
+        opacity 0.6s var(--ease),
+        transform 0.6s var(--ease),
+        border-color 0.6s,
+        box-shadow 0.6s;
+}
+
+/* the big outlined number in the corner */
+.card::before {
+    content: attr(data-n);
+    position: absolute;
+    bottom: -10px;
+    inset-inline-end: 14px;
+    font: 800 64px/1 var(--font-mono);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--border);
+    pointer-events: none;
+    transition: -webkit-text-stroke-color 0.5s;
+}
+
+/* a purple bar on the reading-start edge, drawn when reached */
+.card::after {
+    content: '';
+    position: absolute;
+    inset-block: 22px;
+    inset-inline-start: 0;
+    width: 3px;
+    border-start-end-radius: 3px;
+    border-end-end-radius: 3px;
+    background: var(--primary);
+    transform: scaleY(0);
+    transition: transform 0.6s var(--ease);
+}
+
+.lit {
+    opacity: 1;
+    transform: none;
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    box-shadow: 0 20px 50px var(--glow);
+}
+
+.lit::before {
+    -webkit-text-stroke-color: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.lit::after {
+    transform: none;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--space-2);
+    font: 12.5px var(--font-mono);
+}
+
+.when {
+    color: var(--faint);
+    direction: ltr;
+}
+
+.hash {
+    color: var(--amber);
+}
+
+.ref {
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--ok) 50%, transparent);
+    color: var(--ok);
+    direction: ltr;
+}
+
+.branch {
+    border-color: color-mix(in srgb, var(--pink) 50%, transparent);
+    color: var(--pink);
+}
+
+.tag {
+    border-color: color-mix(in srgb, var(--amber) 50%, transparent);
+    color: var(--amber);
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15.5px;
+}
+
+.card .place {
+    margin: 4px 0 var(--space-2);
+    color: var(--primary-text);
+    font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+    .card {
+        width: 100%;
+        padding: 18px 18px 20px;
+        border-radius: 20px;
+        transform: none;
+    }
+
+    .card:not(.lit) {
+        opacity: 0.5;
+    }
+
+    .card::before {
+        font-size: 46px;
+    }
+
+    .card h3 {
+        font-size: 19px;
+    }
+
+    .card p {
+        font-size: 14.5px;
+    }
+
+    .meta {
+        gap: 6px;
+        font-size: 11px;
+    }
+}

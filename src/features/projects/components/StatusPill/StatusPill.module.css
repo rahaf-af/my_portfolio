@@ -1,0 +1,41 @@
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    font: 500 12px var(--font-mono);
+    direction: ltr;
+}
+
+.pill i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+}
+
+.live {
+    color: #7fd8b8;
+}
+
+.wip {
+    color: #f5c77e;
+}
+
+.wip i {
+    animation: pulse 1.4s infinite;
+}
+
+.next {
+    color: #b3a9c2;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.3;
+    }
+}

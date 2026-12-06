@@ -1,0 +1,91 @@
+/* sticky, zero-height row: the compass follows the reader down the map */
+.wrap {
+    position: sticky;
+    top: calc(var(--header) + var(--space-5));
+    z-index: 5;
+    height: 0;
+    display: flex;
+    justify-content: flex-end;
+    margin-inline-end: -110px;
+}
+
+.compass {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.dial {
+    width: 76px;
+    height: 76px;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+    transition: transform 0.3s var(--ease);
+}
+
+.compass:hover .dial {
+    transform: scale(1.06);
+}
+
+.label {
+    position: absolute;
+    top: 84px;
+    inset-inline-end: 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-text);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* dial parts (shared with the phone pill) */
+.outer {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+}
+
+.face {
+    fill: var(--surface);
+    stroke: var(--border);
+    stroke-width: 1;
+}
+
+.needle path {
+    fill: var(--border-strong);
+}
+
+.needle .north {
+    fill: var(--pink);
+}
+
+.hub {
+    fill: var(--text);
+}
+
+.n {
+    font: 700 9px var(--font-mono);
+    fill: var(--pink);
+}
+
+/* medium laptops: the map makes room for the compass inside its own width */
+@media (max-width: 1379px) {
+    .wrap {
+        margin-inline-end: -112px;
+    }
+
+    .dial {
+        width: 68px;
+        height: 68px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .wrap {
+        display: none;
+    }
+}

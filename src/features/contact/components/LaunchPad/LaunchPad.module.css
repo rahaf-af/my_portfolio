@@ -1,0 +1,240 @@
+.pad {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.launch {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+
+.launch:disabled {
+    cursor: default;
+}
+
+.launch:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 6px;
+}
+
+.orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent);
+    animation: spin linear infinite;
+}
+
+.orbit i {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 14px var(--primary);
+}
+
+.o1 {
+    inset: 0;
+    animation-duration: 18s;
+}
+
+.o2 {
+    inset: 22px;
+    animation-duration: 11s;
+    animation-direction: reverse;
+}
+
+.o2 i {
+    width: 7px;
+    height: 7px;
+    background: var(--pink);
+    box-shadow: 0 0 14px var(--pink);
+}
+
+.o3 {
+    inset: 44px;
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--primary) 20%, transparent);
+    animation-duration: 7s;
+}
+
+.o3 i {
+    width: 6px;
+    height: 6px;
+    background: var(--primary-text);
+}
+
+.core {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #c9a8ff, var(--primary-deep));
+    color: #fff;
+    box-shadow:
+        0 0 0 8px var(--glow),
+        0 20px 60px color-mix(in srgb, var(--primary) 45%, transparent);
+    animation: breathe 3s ease-in-out infinite;
+    transition: transform 0.3s var(--ease);
+}
+
+.launch:hover .core {
+    transform: scale(1.06);
+}
+
+.idle .launch:hover .rocket {
+    animation: wiggle 0.6s ease-in-out infinite;
+}
+
+.rocket {
+    position: relative;
+    display: grid;
+    place-items: center;
+    transform: rotate(-45deg);
+}
+
+.rocket svg {
+    width: 34px;
+    height: 34px;
+}
+
+.flame {
+    position: absolute;
+    bottom: -14px;
+    left: 2px;
+    width: 10px;
+    height: 16px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: linear-gradient(#ffd38a, #ff6b6b);
+    opacity: 0;
+    transform: rotate(45deg);
+    filter: blur(0.5px);
+}
+
+.label {
+    font-size: 18px;
+}
+
+.hint {
+    font: 500 12px var(--font-mono);
+    color: var(--faint);
+    direction: ltr;
+}
+
+/* go: shaking, engine on */
+.go .rocket,
+.lift .rocket {
+    animation: shake 0.12s linear infinite;
+}
+
+.go .flame,
+.lift .flame {
+    opacity: 1;
+    animation: flicker 0.12s infinite;
+}
+
+.go .label {
+    animation: tick 0.5s ease-out;
+}
+
+/* lift: the rocket leaves the screen */
+.lift .rocket {
+    animation: none;
+    transform: translate(120px, -320px) rotate(-45deg) scale(1.4);
+    transition: transform 1s cubic-bezier(0.6, 0, 0.4, 1);
+}
+
+:global([dir='rtl']) .lift .rocket {
+    transform: translate(-120px, -320px) rotate(-45deg) scale(1.4);
+}
+
+.lift .core {
+    transform: scale(0.9);
+    transition: transform 0.6s;
+}
+
+.lift .orbit {
+    animation-duration: 1.2s;
+}
+
+.launched {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.4);
+    transition: all 0.5s;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes breathe {
+    50% {
+        box-shadow:
+            0 0 0 16px transparent,
+            0 20px 70px color-mix(in srgb, var(--primary) 60%, transparent);
+    }
+}
+
+@keyframes wiggle {
+    50% {
+        transform: translateY(-4px) rotate(-6deg);
+    }
+}
+
+@keyframes shake {
+    25% {
+        translate: -2px 0;
+    }
+
+    75% {
+        translate: 2px 0;
+    }
+}
+
+@keyframes flicker {
+    50% {
+        transform: rotate(45deg) scaleY(1.4);
+    }
+}
+
+@keyframes tick {
+    0% {
+        opacity: 0;
+        transform: scale(1.8);
+    }
+}
+
+@media (max-width: 640px) {
+    .launch {
+        width: 200px;
+        height: 200px;
+    }
+
+    .core {
+        width: 112px;
+        height: 112px;
+    }
+}

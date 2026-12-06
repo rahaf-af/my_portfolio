@@ -1,0 +1,220 @@
+.card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 44px;
+    padding: 44px;
+    border-radius: 32px;
+    background: transparent;
+    text-align: start;
+    transition:
+        background-color 0.5s var(--ease) 0.15s,
+        box-shadow 0.5s 0.15s;
+}
+
+.drawn {
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+/* the gradient border that draws itself */
+.line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.line rect {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.85s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.drawn .line rect {
+    stroke-dashoffset: 0;
+}
+
+.intro,
+.chat {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+        opacity 0.6s var(--ease),
+        transform 0.6s var(--ease);
+}
+
+.drawn .intro {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
+}
+
+.drawn .chat {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.25s;
+}
+
+.intro h3 {
+    margin: 0 0 8px;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.intro p {
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.ways {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.way {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--raised);
+    color: var(--text);
+    text-decoration: none;
+    transition:
+        border-color 0.25s,
+        transform 0.3s var(--ease);
+}
+
+.way:hover {
+    border-color: var(--primary);
+    transform: translateX(-4px);
+}
+
+:global([dir='ltr']) .way:hover {
+    transform: translateX(4px);
+}
+
+.icon {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--primary-soft);
+    color: var(--primary-text);
+    transition:
+        background-color 0.25s,
+        color 0.25s;
+}
+
+.icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.way:hover .icon {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.text b {
+    font-size: 15.5px;
+}
+
+.text span {
+    overflow: hidden;
+    color: var(--muted);
+    font: 12.5px var(--font-mono);
+    text-align: start;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    direction: ltr;
+}
+
+:global([dir='rtl']) .text span {
+    text-align: right;
+}
+
+.arrow {
+    width: 18px;
+    height: 18px;
+    color: var(--faint);
+    transition:
+        transform 0.3s var(--ease),
+        color 0.3s;
+}
+
+:global([dir='rtl']) .arrow {
+    transform: scaleX(-1);
+}
+
+.way:hover .arrow {
+    color: var(--primary-text);
+}
+
+@media (max-width: 900px) {
+    .card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding: 24px;
+        border-radius: 26px;
+    }
+}
+
+@media (max-width: 640px) {
+    .card {
+        gap: 20px;
+        padding: 16px;
+    }
+
+    .intro h3 {
+        font-size: 26px;
+    }
+
+    .intro p {
+        margin-bottom: 16px;
+    }
+
+    .ways {
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .way {
+        flex: 1;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 6px;
+        text-align: center;
+    }
+
+    .way:hover,
+    :global([dir='ltr']) .way:hover {
+        transform: translateY(-3px);
+    }
+
+    .text span,
+    .arrow {
+        display: none;
+    }
+
+    .text b {
+        font-size: 13px;
+    }
+}

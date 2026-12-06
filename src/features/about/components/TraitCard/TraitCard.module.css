@@ -1,0 +1,49 @@
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 270px;
+    padding: var(--space-5);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+    transition:
+        border-color 0.35s,
+        transform 0.35s var(--ease),
+        box-shadow 0.35s;
+}
+
+.on {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px var(--glow);
+}
+
+.viz {
+    /* same fixed stage in every card, so all four cards keep one steady size */
+    flex: none;
+    height: 150px;
+    margin-bottom: var(--space-2);
+    display: grid;
+    place-items: center;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+    .card {
+        min-height: 0;
+    }
+}

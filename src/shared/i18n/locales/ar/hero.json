@@ -1,0 +1,49 @@
+{
+    "name": {
+        "label": "أهلاً، أنا رهف",
+        "hello": "أهلاً،",
+        "iam": "أنا",
+        "me": "رهف"
+    },
+    "role": "مطوّرة واجهات أمامية، أبني بعقلية <ltr>Full Stack</ltr>.",
+    "lead": "أحبّ اللحظة التي تتحوّل فيها <em>الفكرة</em> إلى <em>واجهة</em> أمامك. هنا تشاهد كيف أبني: من أول سطر، حتى الإطلاق.",
+    "cta": {
+        "work": "شاهد أعمالي",
+        "resume": "السيرة الذاتية"
+    },
+    "memoji": {
+        "label": "رهف تلوّح لك",
+        "alt": "رهف بشكل ميموجي تلوّح بيدها"
+    },
+    "bubble": {
+        "hello": "أهلاً! 👋",
+        "welcome": "مرحباً بك 💜",
+        "work": "هل تودّ رؤية أعمالي؟",
+        "workCta": "خذني إليها",
+        "about": "تعرّف عليّ أكثر",
+        "aboutCta": "هيّا ↓"
+    },
+    "terminal": {
+        "label": "اكتب أمراً",
+        "placeholder": "جرّب: help",
+        "whoami": "رهف · مطوّرة واجهات أمامية",
+        "notFound": "command not found:",
+        "try": "try",
+        "themeUpdated": "theme updated",
+        "granted": "permission granted"
+    },
+    "resume": {
+        "title": "السيرة الذاتية",
+        "subtitle": "نسختان، اختر الأقرب لما تبحث عنه.",
+        "view": "عرض",
+        "download": "تحميل",
+        "frontend": {
+            "title": "مطوّرة واجهات أمامية",
+            "text": "تركّز على React و TypeScript وتجربة المستخدم."
+        },
+        "fullstack": {
+            "title": "Full Stack",
+            "text": "من الواجهة حتى الخادم وقاعدة البيانات."
+        }
+    }
+}
