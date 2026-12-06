@@ -8,7 +8,7 @@
             name="description"
             content="رهف فلاته، مطوّرة واجهات أمامية تبني بعقلية Full Stack: React و TypeScript و Django."
         />
-        <meta name="theme-color" content="#0f0c14" />
+        <meta name="theme-color" content="#faf8fc" />
 
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -22,12 +22,14 @@
         <meta property="og:image" content="/og-image.png" />
         <meta name="twitter:card" content="summary_large_image" />
 
-        <!-- Apply the saved theme and language before the first paint (no flash) -->
+        <!-- Apply the theme (light unless dark was chosen) and the saved language before the first paint (no flash) -->
         <script>
             (function () {
                 try {
                     var root = document.documentElement;
-                    if (localStorage.getItem('theme') === 'light') root.classList.add('light');
+                    // light by default; dark only if the visitor chose it
+                    if (localStorage.getItem('theme') !== 'dark') root.classList.add('light');
+                    else document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f0c14');
                     if (localStorage.getItem('lang') === 'en') {
                         root.lang = 'en';
                         root.dir = 'ltr';

@@ -60,7 +60,7 @@ export function ThemeToggle() {
             role="switch"
             aria-checked={isLight}
             className={cx(styles.toggle, isLight && styles.light)}
-            onClick={toggleTheme}
+            onClick={(event) => toggleTheme(event.currentTarget)}
             aria-label={label}
             title={label}
         >

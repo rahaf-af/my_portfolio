@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { withViewTransition } from '../lib/viewTransition';
+import { nextRender, withViewTransition } from '../lib/viewTransition';
 import { DEFAULT_LANGUAGE, LANGUAGES, isLanguage, type Language } from './languages';
 
 export function useLanguage() {
@@ -7,9 +7,14 @@ export function useLanguage() {
     const language: Language = isLanguage(i18n.language) ? i18n.language : DEFAULT_LANGUAGE;
 
     const setLanguage = (next: Language) => {
-        withViewTransition(() => {
-            void i18n.changeLanguage(next);
-        });
+        // wait for the new texts to be on the page before the fade, so nothing jumps
+        withViewTransition(
+            async () => {
+                await i18n.changeLanguage(next);
+                await nextRender();
+            },
+            { kind: 'lang' },
+        );
     };
 
     const toggleLanguage = () => setLanguage(language === 'ar' ? 'en' : 'ar');

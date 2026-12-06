@@ -6,7 +6,7 @@ interface TypedCommandProps {
     done: boolean;
 }
 
-/** `~ $ npx create-portfolio rahaf ✓ ready`: decorative, hidden from screen readers. */
+/** `~ $ npx create-portfolio@v2 rahaf ✓ ready`: decorative, hidden from screen readers. */
 export function TypedCommand({ typed, done }: TypedCommandProps) {
     return (
         <div className={cx(styles.cmd, done && styles.done)} aria-hidden="true">

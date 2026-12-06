@@ -18,4 +18,4 @@ export const EXTRA_COMMANDS = ['theme', 'whoami', 'cv'] as const;
 export const SUGGESTED_COMMANDS = ['help', 'projects', 'theme', 'whoami', 'sudo hire rahaf'] as const;
 
 /** The line typed out above the name when the page opens. */
-export const BOOT_COMMAND = 'npx create-portfolio rahaf';
+export const BOOT_COMMAND = 'npx create-portfolio@v2 rahaf';
