@@ -28,3 +28,9 @@
     background: var(--raised);
     color: var(--text);
 }
+
+:global(html.light) .card {
+    border-color: rgba(60, 30, 110, 0.12);
+    background: rgba(255, 255, 255, 0.75);
+    color: #1b1523;
+}

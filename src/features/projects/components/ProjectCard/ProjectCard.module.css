@@ -479,3 +479,98 @@
         display: none;
     }
 }
+
+/* ---------- light mode: the stage turns to paper, tinted by the project's color ---------- */
+:global(html.light) .card {
+    color: #1b1523;
+    background:
+        radial-gradient(55% 75% at var(--gx) 52%, color-mix(in srgb, var(--acc) 18%, transparent), transparent 72%),
+        radial-gradient(40% 50% at 100% 0%, color-mix(in srgb, var(--acc) 8%, transparent), transparent),
+        linear-gradient(160deg, #ffffff, #f6f1fb);
+    box-shadow: 0 24px 60px rgba(60, 30, 110, 0.12);
+    outline-color: rgba(60, 30, 110, 0.08);
+}
+
+:global(html.light) .card::before {
+    background: radial-gradient(rgba(60, 30, 110, 0.1) 1px, transparent 1.4px) 0 0 / 22px 22px;
+}
+
+:global(html.light) .card::after {
+    background: radial-gradient(480px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--acc) 10%, transparent), transparent 45%);
+}
+
+:global(html.light) .word {
+    -webkit-text-stroke-color: color-mix(in srgb, var(--acc) 32%, transparent);
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--acc) 14%, transparent), transparent 75%);
+}
+
+:global(html.light) .num {
+    color: rgba(27, 21, 35, 0.45);
+}
+
+:global(html.light) .num b {
+    color: #1b1523;
+}
+
+:global(html.light) .type {
+    color: color-mix(in srgb, var(--acc) 70%, #1b1523);
+}
+
+:global(html.light) .desc {
+    color: #5e546b;
+}
+
+/* the main button goes back to the brand purple on a light stage */
+:global(html.light) .actions .story {
+    background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+    color: #fff;
+}
+
+:global(html.light) .actions .story:hover {
+    background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+    filter: brightness(1.06);
+}
+
+:global(html.light) .actions .story > span {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+:global(html.light) .icon {
+    border-color: rgba(60, 30, 110, 0.16);
+    background: #fff;
+    color: #1b1523;
+}
+
+:global(html.light) .icon:hover {
+    background: #1b1523;
+    color: #fff;
+}
+
+:global(html.light) .icon::after {
+    background: #1b1523;
+    color: #fff;
+}
+
+:global(html.light) .soon {
+    color: #b7791f;
+}
+
+:global(html.light) .chip {
+    border-color: rgba(60, 30, 110, 0.12);
+    background: rgba(255, 255, 255, 0.85);
+    color: #1b1523;
+    box-shadow: 0 12px 28px rgba(60, 30, 110, 0.15);
+}
+
+@media (max-width: 900px) {
+    :global(html.light) .card {
+        background:
+            radial-gradient(90% 45% at 50% 18%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 72%),
+            linear-gradient(170deg, #ffffff, #f6f1fb);
+    }
+
+    :global(html.light) .word {
+        -webkit-text-stroke-color: color-mix(in srgb, var(--acc) 40%, transparent);
+    }
+}

@@ -39,3 +39,20 @@
         opacity: 0.3;
     }
 }
+
+:global(html.light) .pill {
+    border-color: rgba(60, 30, 110, 0.14);
+    background: #fff;
+}
+
+:global(html.light) .live {
+    color: #1f8f68;
+}
+
+:global(html.light) .wip {
+    color: #b7791f;
+}
+
+:global(html.light) .next {
+    color: #7a6f8a;
+}

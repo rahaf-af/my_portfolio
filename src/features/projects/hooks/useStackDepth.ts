@@ -23,7 +23,9 @@ export function useStackDepth() {
             const b = next.getBoundingClientRect();
             const covered = Math.min(1, Math.max(0, (a.bottom - b.top) / a.height));
             card.style.transform = covered ? `scale(${1 - covered * 0.06})` : '';
-            card.style.filter = covered ? `brightness(${1 - covered * 0.35})` : '';
+            // on the light stage a strong dim turns grey, so it stays gentle there
+            const dim = document.documentElement.classList.contains('light') ? 0.12 : 0.35;
+            card.style.filter = covered ? `brightness(${1 - covered * dim})` : '';
         });
     });
 
