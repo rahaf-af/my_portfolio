@@ -1,0 +1,137 @@
+/* physical left/right on purpose: night on the left, day on the right, in both languages */
+.toggle {
+    position: relative;
+    width: 66px;
+    height: 38px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(135deg, #1c1430, #33215a);
+    overflow: hidden;
+    cursor: pointer;
+    direction: ltr;
+    transition:
+        background 0.5s,
+        border-color 0.3s;
+}
+
+.toggle:hover {
+    border-color: var(--primary);
+}
+
+.light {
+    background: linear-gradient(135deg, #ffe7b8, #ffc3dc);
+}
+
+.stars i {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    transition:
+        opacity 0.4s,
+        transform 0.5s;
+}
+
+.stars i:nth-child(1) {
+    top: 9px;
+    right: 14px;
+}
+
+.stars i:nth-child(2) {
+    top: 21px;
+    right: 22px;
+    width: 2px;
+    height: 2px;
+    animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.stars i:nth-child(3) {
+    top: 13px;
+    right: 31px;
+    width: 2px;
+    height: 2px;
+    animation: twinkle 3s ease-in-out infinite 0.8s;
+}
+
+.light .stars i {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #ede4ff;
+    color: #5b22b0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    transition:
+        transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+        background 0.4s,
+        color 0.4s;
+}
+
+.light .knob {
+    transform: translateX(28px) rotate(180deg);
+    background: #fff;
+    color: #e08a00;
+    box-shadow: 0 2px 12px rgba(224, 138, 0, 0.45);
+}
+
+.knob svg {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    transition:
+        opacity 0.3s,
+        transform 0.5s;
+}
+
+.sun {
+    opacity: 0;
+    transform: scale(0.4);
+}
+
+.light .sun {
+    opacity: 1;
+    transform: rotate(180deg);
+}
+
+.light .moon {
+    opacity: 0;
+    transform: scale(0.4);
+}
+
+@keyframes twinkle {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@media (max-width: 600px) {
+    .toggle {
+        width: 58px;
+        height: 34px;
+    }
+
+    .knob {
+        width: 26px;
+        height: 26px;
+    }
+
+    .light .knob {
+        transform: translateX(24px) rotate(180deg);
+    }
+
+    .knob svg {
+        width: 15px;
+        height: 15px;
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "meta": {
+        "title": "Rahaf Fallatah · Front-end Developer",
+        "description": "Rahaf Fallatah, a front-end developer who builds with a full stack mindset: React, TypeScript and Django."
+    },
+    "brandFirst": "Rahaf",
+    "brandLast": "Fallatah",
+    "brand": "Rahaf Fallatah",
+    "nav": {
+        "label": "Page sections",
+        "top": "Home",
+        "about": "About",
+        "journey": "Journey",
+        "skills": "Skills",
+        "projects": "Work",
+        "certificates": "Certificates",
+        "contact": "Contact"
+    },
+    "header": {
+        "toLight": "Light mode",
+        "toDark": "Dark mode",
+        "switchLanguage": "التبديل إلى العربية",
+        "otherLanguage": "ع"
+    },
+    "actions": {
+        "close": "Close"
+    },
+    "notFound": {
+        "code": "404",
+        "title": "This page got lost on the way",
+        "text": "The link is wrong or the page has moved somewhere else.",
+        "back": "Back to home"
+    }
+}

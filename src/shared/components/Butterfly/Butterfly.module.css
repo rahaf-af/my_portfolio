@@ -1,0 +1,31 @@
+.butterfly {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 110 / 131;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* theme colors: wings go from a soft lilac to the brand purple, with a hint of pink */
+.light {
+    stop-color: color-mix(in srgb, var(--primary-text) 45%, #fff);
+}
+
+.mid {
+    stop-color: var(--primary);
+}
+
+.edge {
+    stop-color: color-mix(in srgb, var(--primary) 60%, var(--pink));
+}
+
+.glint {
+    fill: var(--primary-text);
+    fill-opacity: 0.35;
+}
+
+/* body + antennae follow the text color so they stay visible on dark and light */
+.ink {
+    fill: var(--text);
+}

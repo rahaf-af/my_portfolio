@@ -1,0 +1,78 @@
+/* Design tokens: one background per theme, purple accents.
+   Dark is the default; `html.light` switches every token at once. */
+:root {
+    --bg: #0f0c14;
+    --surface: #17131e;
+    --raised: #1f1a28;
+    --sunken: #0b0910;
+    --border: #2b2436;
+    --border-strong: #3a3048;
+
+    --text: #f4f0f8;
+    --muted: #b3a9c2;
+    --faint: #6e6480;
+
+    --primary: #b58cff;
+    --primary-text: #c9a8ff;
+    --primary-soft: #2a1f3d;
+    --primary-deep: #7b3fd1;
+    --on-primary: #16101f;
+
+    --pink: #ff9ec4;
+    --ok: #7fd8b8;
+    --amber: #f5c77e;
+
+    --glow: rgba(181, 140, 255, 0.18);
+    --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+
+    --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --header: 64px;
+    --max: 1200px;
+    --pad: clamp(20px, 4vw, 48px);
+
+    /* spacing scale: every gap in the site comes from here, so the rhythm stays even */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+    --section-y: clamp(96px, 12vh, 144px);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    color-scheme: dark;
+}
+
+html.light {
+    --bg: #faf8fc;
+    --surface: #ffffff;
+    --raised: #f4eff9;
+    --sunken: #f0eaf6;
+    --border: #e6ddef;
+    --border-strong: #d6c8e6;
+
+    --text: #1b1523;
+    --muted: #5e546b;
+    --faint: #9a8fa8;
+
+    --primary: #7b3fd1;
+    --primary-text: #6a2fc0;
+    --primary-soft: #efe6fb;
+    --primary-deep: #5b22b0;
+    --on-primary: #ffffff;
+
+    --pink: #d9468a;
+    --ok: #1f8f68;
+    --amber: #b7791f;
+
+    --glow: rgba(123, 63, 209, 0.12);
+    --shadow: 0 24px 60px rgba(60, 30, 110, 0.12);
+
+    color-scheme: light;
+}
+

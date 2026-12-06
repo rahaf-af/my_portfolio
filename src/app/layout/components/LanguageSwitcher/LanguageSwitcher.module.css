@@ -1,0 +1,62 @@
+/* the pill always reads «ع | EN» left to right, whatever the page direction */
+.switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 84px;
+    height: 38px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    direction: ltr;
+    isolation: isolate;
+}
+
+.thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    z-index: -1;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 45%, transparent);
+    transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.en .thumb {
+    transform: translateX(100%);
+}
+
+.option {
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: 600 14px var(--font-sans);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.option:not(.active):hover {
+    color: var(--text);
+}
+
+.option[lang='en'] {
+    font: 600 12px var(--font-mono);
+    letter-spacing: 0.04em;
+}
+
+.active {
+    color: #fff;
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .switch {
+        width: 72px;
+        height: 34px;
+    }
+}

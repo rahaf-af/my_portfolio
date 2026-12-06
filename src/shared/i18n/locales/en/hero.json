@@ -1,0 +1,49 @@
+{
+    "name": {
+        "label": "Hi, I'm Rahaf",
+        "hello": "Hi,",
+        "iam": "I'm",
+        "me": "Rahaf"
+    },
+    "role": "Front-end developer who builds with a <ltr>Full Stack</ltr> mindset.",
+    "lead": "I love the moment an <em>idea</em> turns into an <em>interface</em> right in front of you. Here you'll see how I build: from the first line all the way to launch.",
+    "cta": {
+        "work": "View my work",
+        "resume": "Resume"
+    },
+    "memoji": {
+        "label": "Rahaf waves at you",
+        "alt": "Rahaf's memoji waving hello"
+    },
+    "bubble": {
+        "hello": "Hi there! 👋",
+        "welcome": "Welcome 💜",
+        "work": "Want to see my work?",
+        "workCta": "Take me there",
+        "about": "Get to know me",
+        "aboutCta": "Let's go ↓"
+    },
+    "terminal": {
+        "label": "Type a command",
+        "placeholder": "try: help",
+        "whoami": "Rahaf · Front-end developer",
+        "notFound": "command not found:",
+        "try": "try",
+        "themeUpdated": "theme updated",
+        "granted": "permission granted"
+    },
+    "resume": {
+        "title": "Resume",
+        "subtitle": "Two versions. Pick the one closest to what you're looking for.",
+        "view": "View",
+        "download": "Download",
+        "frontend": {
+            "title": "Front-end Developer",
+            "text": "Focused on React, TypeScript and user experience."
+        },
+        "fullstack": {
+            "title": "Full Stack",
+            "text": "From the interface all the way to the server and the database."
+        }
+    }
+}

@@ -1,22 +1,43 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>رهف فلاته · مطوّرة واجهات أمامية</title>
+        <meta
+            name="description"
+            content="رهف فلاته، مطوّرة واجهات أمامية تبني بعقلية Full Stack: React و TypeScript و Django."
+        />
+        <meta name="theme-color" content="#0f0c14" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>رهف فلاته | مطورة واجهات أمامية</title>
-  <meta name="description"
-    content="Rahaf Fallatah, frontend developer from Makkah. Interfaces built with care, in Arabic and English." />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-</head>
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Rahaf Fallatah · Front-end Developer" />
+        <meta property="og:description" content="From the first line all the way to launch: React, TypeScript, Django." />
+        <meta property="og:image" content="/og-image.png" />
+        <meta name="twitter:card" content="summary_large_image" />
 
+        <!-- Apply the saved theme and language before the first paint (no flash) -->
+        <script>
+            (function () {
+                try {
+                    var root = document.documentElement;
+                    if (localStorage.getItem('theme') === 'light') root.classList.add('light');
+                    if (localStorage.getItem('lang') === 'en') {
+                        root.lang = 'en';
+                        root.dir = 'ltr';
+                    }
+                } catch (e) {}
+            })();
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
 </html>
