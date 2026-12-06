@@ -1,7 +1,8 @@
 import { X } from 'lucide-react';
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../../shared/i18n/useLanguage';
+import { cx } from '../../../../shared/lib/cx';
 import { formatMonthLong } from '../../../../shared/lib/format';
 import type { Certificate } from '../../data/certificates';
 import styles from './CertificateModal.module.css';
@@ -19,6 +20,8 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
     const { language } = useLanguage();
     const dialog = useRef<HTMLDialogElement>(null);
     const titleId = useId();
+    // which scan has finished loading (a soft loader shows until then)
+    const [loaded, setLoaded] = useState<string | null>(null);
 
     useEffect(() => {
         const el = dialog.current;
@@ -45,8 +48,21 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
                         <X aria-hidden="true" />
                     </button>
                     {certificate.image ? (
-                        <figure className={styles.scan}>
-                            <img src={certificate.image} alt={name} />
+                        <figure className={cx(styles.scan, loaded === certificate.image && styles.ready)}>
+                            {loaded !== certificate.image && (
+                                <span className={styles.loader} role="status" aria-label={tCommon('loading')}>
+                                    <i />
+                                </span>
+                            )}
+                            <img
+                                src={certificate.image}
+                                alt={name}
+                                onLoad={() => setLoaded(certificate.image)}
+                                ref={(img) => {
+                                    // already in the browser's cache: no loader at all
+                                    if (img?.complete && img.naturalWidth) setLoaded(certificate.image);
+                                }}
+                            />
                             <figcaption id={titleId} className={styles.hidden}>
                                 {name}
                             </figcaption>

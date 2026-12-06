@@ -1,5 +1,5 @@
 import type { IconType } from 'react-icons';
-import { SiAntdesign, SiReact, SiReactquery, SiTypescript } from 'react-icons/si';
+import { SiAntdesign, SiNeon, SiNextdotjs, SiPostgresql, SiPrisma, SiReact, SiReactquery, SiTailwindcss, SiTypescript } from 'react-icons/si';
 import marsadAbout from '../../../assets/images/projects/marsad/marsad-about.webp';
 import marsadEmployment from '../../../assets/images/projects/marsad/marsad-employment.webp';
 import marsadExplorer from '../../../assets/images/projects/marsad/marsad-explorer-mobile.webp';
@@ -75,7 +75,7 @@ export const PROJECTS: Project[] = [
         status: 'wip',
         liveUrl: '',
         githubUrl: 'https://github.com/rahaf-af/lavendra.git', // ← Lavendra's GitHub repository link
-        tags: ['React', 'TypeScript'],
+        tags: ['Next.js', 'TypeScript', 'Ant Design', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'Neon'],
         chips: 0,
     },
     {
@@ -90,12 +90,17 @@ export const PROJECTS: Project[] = [
     },
 ];
 
-/** logos for the tech tags (a tag without a logo just shows its name) */
-export const TAG_ICONS: Record<string, IconType> = {
-    React: SiReact,
-    TypeScript: SiTypescript,
-    'Ant Design': SiAntdesign,
-    'TanStack Query': SiReactquery,
+/** logos for the tech tags, in their brand colors (a tag without a logo just shows its name) */
+export const TAG_ICONS: Record<string, { icon: IconType; color: string }> = {
+    React: { icon: SiReact, color: '#149ECA' },
+    TypeScript: { icon: SiTypescript, color: '#3178C6' },
+    'Ant Design': { icon: SiAntdesign, color: '#1677FF' },
+    'TanStack Query': { icon: SiReactquery, color: '#FF4154' },
+    'Next.js': { icon: SiNextdotjs, color: 'currentColor' },
+    'Tailwind CSS': { icon: SiTailwindcss, color: '#06B6D4' },
+    PostgreSQL: { icon: SiPostgresql, color: '#4169E1' },
+    Prisma: { icon: SiPrisma, color: 'currentColor' },
+    Neon: { icon: SiNeon, color: '#00E599' },
 };
 
 /** projects that have a story page (texts in projects.json → story.<id>) */

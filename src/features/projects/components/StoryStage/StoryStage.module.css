@@ -221,10 +221,18 @@
         display: none;
     }
 
+    /* phones: the frame wraps the screenshot by its own size, so every edge of it shows */
     .phone {
         position: static;
         transform: none;
         width: min(240px, 62vw);
+        height: auto;
+        aspect-ratio: auto;
         margin-inline: auto;
+    }
+
+    .phone img {
+        height: auto;
+        aspect-ratio: 440 / 956;
     }
 }

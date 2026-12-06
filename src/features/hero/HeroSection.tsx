@@ -14,7 +14,7 @@ import { BOOT_COMMAND } from './data/commands';
 import { useTypewriter } from './hooks/useTypewriter';
 import styles from './HeroSection.module.css';
 
-/** Elements that fade in one after another once the boot command is typed. */
+/** Once the boot command is typed: the memoji appears first, then the name, then the rest, one after another. */
 const step = (s: number) => ({ '--s': s }) as CSSProperties;
 
 export function HeroSection() {
@@ -57,7 +57,7 @@ export function HeroSection() {
                         </div>
                     </div>
 
-                    <div className={cx(styles.memoji, styles.after)} style={step(1)}>
+                    <div className={cx(styles.memoji, styles.after, styles.first)}>
                         <Memoji ready={ready} />
                     </div>
                 </div>

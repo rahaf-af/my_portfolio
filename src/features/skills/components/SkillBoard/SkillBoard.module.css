@@ -123,3 +123,17 @@
         transform: translateY(12px);
     }
 }
+
+@media (max-width: 900px) {
+    :global(html.light) .toast {
+        border-color: var(--border);
+        background: rgba(255, 255, 255, 0.94);
+        color: #3d3450;
+        box-shadow: 0 16px 40px rgba(60, 30, 110, 0.18);
+    }
+
+    :global(html.light) .toast b {
+        background: var(--primary-soft);
+        color: var(--primary-text);
+    }
+}
