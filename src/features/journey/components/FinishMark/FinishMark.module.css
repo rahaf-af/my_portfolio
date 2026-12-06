@@ -1,0 +1,103 @@
+/* the ✕ itself sits exactly on the end of the road; the text hangs below it */
+.mark {
+    --size: 58px;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    text-decoration: none;
+    opacity: 0.45;
+    transform: translate(-50%, calc(var(--size) / -2));
+    transition:
+        opacity 0.5s,
+        transform 0.5s var(--ease);
+}
+
+.mark:hover {
+    transform: translate(-50%, calc(var(--size) / -2)) scale(1.05);
+}
+
+.x {
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--pink);
+    background: var(--bg);
+    color: var(--pink);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.mark b {
+    display: block;
+    font-size: 18px;
+}
+
+.mark small {
+    color: var(--muted);
+}
+
+.lit {
+    opacity: 1;
+}
+
+.lit .x {
+    border-style: solid;
+    background: var(--pink);
+    color: #fff;
+    animation: pulse 2s infinite;
+}
+
+/* little sparks when you arrive */
+.x i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    opacity: 0;
+}
+
+.burst .x i {
+    animation: burst 0.9s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(var(--a)) translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(var(--a)) translateY(-56px);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--pink) 45%, transparent);
+    }
+
+    70%,
+    100% {
+        box-shadow: 0 0 0 18px transparent;
+    }
+}
+
+@media (max-width: 1000px) {
+    .mark {
+        --size: 52px;
+    }
+
+    .x {
+        font-size: 22px;
+    }
+}

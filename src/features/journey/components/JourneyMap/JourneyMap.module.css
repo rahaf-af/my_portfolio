@@ -1,0 +1,254 @@
+.map {
+    position: relative;
+    margin-top: var(--space-5);
+}
+
+.svg,
+.pins {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.pins {
+    z-index: 2;
+}
+
+/* the road: a soft glow, a dotted trail, and the purple line that draws as you scroll */
+.glow {
+    fill: none;
+    stroke: color-mix(in srgb, var(--primary) 9%, transparent);
+    stroke-linecap: round;
+}
+
+.trail {
+    fill: none;
+    stroke: color-mix(in srgb, var(--primary) 35%, var(--border-strong));
+    stroke-width: 2;
+    stroke-dasharray: 3 9;
+    stroke-linecap: round;
+}
+
+.road {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    filter: drop-shadow(0 0 8px var(--glow));
+}
+
+/* dotted line from a pin to its card */
+.link {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 6;
+    stroke-linecap: round;
+    transition: stroke 0.5s;
+}
+
+.link.lit {
+    stroke: color-mix(in srgb, var(--primary) 70%, transparent);
+}
+
+/* pins */
+.pin {
+    pointer-events: auto;
+    cursor: pointer;
+    outline: none;
+}
+
+.halo {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 1.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.ring {
+    fill: var(--bg);
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+    transition: stroke 0.5s;
+}
+
+.disc {
+    fill: var(--surface);
+    stroke: var(--border);
+    stroke-width: 1;
+    transition:
+        fill 0.5s,
+        stroke 0.5s;
+}
+
+.icon {
+    color: var(--faint);
+    transition: color 0.4s;
+}
+
+.year rect {
+    fill: var(--surface);
+    stroke: var(--border);
+    stroke-width: 1;
+    transition:
+        fill 0.5s,
+        stroke 0.5s;
+}
+
+.year text {
+    font: 600 12px var(--font-mono);
+    fill: var(--faint);
+    transition: fill 0.5s;
+}
+
+.pin.lit .halo {
+    animation: halo 2.6s ease-out infinite;
+}
+
+.pin.lit .ring {
+    stroke: color-mix(in srgb, var(--primary) 60%, transparent);
+}
+
+.pin.lit .disc {
+    fill: var(--primary);
+    stroke: var(--primary);
+    filter: drop-shadow(0 0 12px var(--glow));
+}
+
+.pin.lit .icon {
+    color: #fff;
+}
+
+.pin.lit .year rect {
+    fill: var(--primary-soft);
+    stroke: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.pin.lit .year text {
+    fill: var(--primary-text);
+}
+
+.pin:hover .ring,
+.pin:focus-visible .ring,
+.pin.hot .ring {
+    stroke: var(--pink);
+    stroke-width: 2.5;
+}
+
+@keyframes halo {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* the light that travels the road */
+.traveler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+        0 0 0 5px color-mix(in srgb, var(--primary) 40%, transparent),
+        0 0 26px 10px color-mix(in srgb, var(--primary) 70%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.traveler::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    animation: ripple 1.6s ease-out infinite;
+}
+
+.traveler.on {
+    opacity: 1;
+}
+
+@keyframes ripple {
+    from {
+        transform: scale(0.6);
+        opacity: 0.9;
+    }
+
+    to {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+.flag {
+    position: absolute;
+    top: -8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px dashed var(--border-strong);
+    color: var(--muted);
+    font: 600 12px var(--font-sans);
+    white-space: nowrap;
+    transform: translate(-50%, -100%);
+}
+
+/* cards zig-zag: odd ones on the reading-start side, even ones on the other */
+.rows {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 120px 0 220px;
+}
+
+.row {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+}
+
+.row:nth-child(even) {
+    justify-content: flex-end;
+}
+
+/* medium laptops: room for the compass inside the page width */
+@media (min-width: 1001px) and (max-width: 1379px) {
+    .map {
+        padding-inline-end: 120px;
+    }
+}
+
+/* phones and tablets: full-width cards, the road runs in a narrow gutter beside them */
+@media (max-width: 1000px) {
+    .rows {
+        padding: 40px 0 190px;
+        padding-inline-start: 58px;
+        gap: 22px;
+    }
+
+    .row {
+        min-height: 0;
+        display: block;
+    }
+
+    .flag {
+        top: 0;
+        transform: translate(0, -50%);
+    }
+}
