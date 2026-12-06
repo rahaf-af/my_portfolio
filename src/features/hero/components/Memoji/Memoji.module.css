@@ -137,6 +137,8 @@
 @media (max-width: 1100px) {
     .me {
         justify-self: center;
+        width: fit-content;
+        margin-inline: auto;
     }
 
     .button {
@@ -149,16 +151,13 @@
         max-width: 200px;
     }
 
-    /* phones: centred above her head, so even the longest bubble stays on screen */
-    .bubble,
-    :global([dir='ltr']) .bubble {
-        top: -16%;
-        right: auto;
-        left: 50%;
-        translate: -50% 0;
-        max-width: calc(100vw - 32px);
+    /* same place as on the computer (above her hand), but never past the screen's edge:
+       the box hugs the memoji, and the bubble moves inward when there is not enough room */
+    .bubble {
+        top: -4%;
+        right: max(-34%, calc((100% - 100vw) / 2 + 12px));
+        max-width: calc(100vw - 24px);
         padding: 7px 10px 7px 13px;
-        border-radius: 16px;
         font-size: 14px;
     }
 }

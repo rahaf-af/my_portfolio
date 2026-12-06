@@ -6,7 +6,7 @@
     "sub": "Press it, and let's start something together.",
     "launch": {
         "label": "Launch",
-        "aria": "Launch: open the contact window"
+        "aria": "Launch: run npm run deploy and open the contact window"
     },
     "card": {
         "title": "I'd love to hear from you.",
