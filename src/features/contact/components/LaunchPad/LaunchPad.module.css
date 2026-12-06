@@ -3,13 +3,16 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
+    transition:
+        opacity 0.5s,
+        transform 0.6s var(--ease);
 }
 
 .launch {
     position: relative;
-    width: 230px;
-    height: 230px;
+    width: 240px;
+    height: 240px;
     display: grid;
     place-items: center;
     padding: 0;
@@ -25,26 +28,50 @@
 
 .launch:focus-visible {
     outline: 2px solid var(--primary);
-    outline-offset: 6px;
+    outline-offset: 8px;
 }
 
+/* a soft light behind everything */
+.halo {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--primary) 26%, transparent), transparent 62%);
+    animation: pulse 3.2s ease-in-out infinite;
+}
+
+/* three orbits, each with its planets */
 .orbit {
     position: absolute;
     border-radius: 50%;
-    border: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent);
+    border: 1px dashed color-mix(in srgb, var(--primary) 58%, transparent);
     animation: spin linear infinite;
+    transition:
+        inset 0.6s var(--ease),
+        opacity 0.4s;
 }
 
 .orbit i {
     position: absolute;
-    top: -5px;
+    top: -6px;
     left: 50%;
-    width: 10px;
-    height: 10px;
-    margin-left: -5px;
+    width: 11px;
+    height: 11px;
+    margin-left: -5.5px;
     border-radius: 50%;
-    background: var(--primary);
-    box-shadow: 0 0 14px var(--primary);
+    background: radial-gradient(circle at 35% 30%, #fff, var(--primary) 60%);
+    box-shadow: 0 0 16px var(--primary);
+}
+
+/* a second, smaller planet on the opposite side */
+.orbit i.moon {
+    top: auto;
+    bottom: -4px;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    background: var(--primary-text);
+    box-shadow: 0 0 10px var(--primary-text);
 }
 
 .o1 {
@@ -53,135 +80,155 @@
 }
 
 .o2 {
-    inset: 22px;
+    inset: 24px;
     animation-duration: 11s;
     animation-direction: reverse;
 }
 
 .o2 i {
-    width: 7px;
-    height: 7px;
-    background: var(--pink);
-    box-shadow: 0 0 14px var(--pink);
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--pink) 60%);
+    box-shadow: 0 0 16px var(--pink);
 }
 
 .o3 {
-    inset: 44px;
+    inset: 48px;
     border-style: solid;
-    border-color: color-mix(in srgb, var(--primary) 20%, transparent);
+    border-color: color-mix(in srgb, var(--primary) 28%, transparent);
     animation-duration: 7s;
 }
 
 .o3 i {
     width: 6px;
     height: 6px;
+    margin-left: -3px;
     background: var(--primary-text);
+}
+
+/* a thin ring of light spinning around the core */
+.ring {
+    position: absolute;
+    inset: 54px;
+    border-radius: 50%;
+    padding: 2px;
+    background: conic-gradient(from 0deg, transparent 0 55%, var(--pink) 75%, var(--primary) 90%, transparent);
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: spin 3.5s linear infinite;
 }
 
 .core {
     position: relative;
-    width: 128px;
-    height: 128px;
+    width: 124px;
+    height: 124px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 4px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #c9a8ff, var(--primary-deep));
+    background: radial-gradient(circle at 35% 30%, #d3b8ff, var(--primary) 55%, var(--primary-deep));
     color: #fff;
     box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.35),
+        inset 0 -6px 14px rgba(40, 10, 90, 0.35),
         0 0 0 8px var(--glow),
         0 20px 60px color-mix(in srgb, var(--primary) 45%, transparent);
     animation: breathe 3s ease-in-out infinite;
-    transition: transform 0.3s var(--ease);
+    transition: transform 0.35s var(--ease);
+}
+
+.core svg {
+    width: 30px;
+    height: 30px;
+}
+
+.core b {
+    font-size: 17px;
 }
 
 .launch:hover .core {
     transform: scale(1.06);
 }
 
-.idle .launch:hover .rocket {
-    animation: wiggle 0.6s ease-in-out infinite;
+.idle .launch:hover .orbit {
+    animation-duration: 4s;
 }
 
-.rocket {
-    position: relative;
-    display: grid;
-    place-items: center;
-    transform: rotate(-45deg);
-}
-
-.rocket svg {
-    width: 34px;
-    height: 34px;
-}
-
-.flame {
+/* the ring of light that spreads out at launch */
+.wave {
     position: absolute;
-    bottom: -14px;
-    left: 2px;
-    width: 10px;
-    height: 16px;
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    background: linear-gradient(#ffd38a, #ff6b6b);
+    inset: 58px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-text);
     opacity: 0;
-    transform: rotate(45deg);
-    filter: blur(0.5px);
-}
-
-.label {
-    font-size: 18px;
+    pointer-events: none;
 }
 
 .hint {
-    font: 500 12px var(--font-mono);
     color: var(--faint);
+    font: 500 12px var(--font-mono);
     direction: ltr;
 }
 
-/* go: shaking, engine on */
-.go .rocket,
-.lift .rocket {
-    animation: shake 0.12s linear infinite;
+/* charge: everything speeds up and pulls toward the core */
+.charge .orbit {
+    animation-duration: 0.9s;
 }
 
-.go .flame,
-.lift .flame {
-    opacity: 1;
-    animation: flicker 0.12s infinite;
+.charge .o1 {
+    inset: 30px;
 }
 
-.go .label {
-    animation: tick 0.5s ease-out;
+.charge .o2 {
+    inset: 44px;
 }
 
-/* lift: the rocket leaves the screen */
-.lift .rocket {
-    animation: none;
-    transform: translate(120px, -320px) rotate(-45deg) scale(1.4);
-    transition: transform 1s cubic-bezier(0.6, 0, 0.4, 1);
+.charge .o3 {
+    inset: 56px;
 }
 
-:global([dir='rtl']) .lift .rocket {
-    transform: translate(-120px, -320px) rotate(-45deg) scale(1.4);
+.charge .core {
+    transform: scale(0.92);
+    box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.5),
+        0 0 0 14px var(--glow),
+        0 0 80px var(--primary);
 }
 
-.lift .core {
-    transform: scale(0.9);
-    transition: transform 0.6s;
+/* burst: the ring of light flies out, the pad fades away */
+.burst .wave {
+    animation: wave 0.7s ease-out forwards;
 }
 
-.lift .orbit {
-    animation-duration: 1.2s;
+.burst .orbit,
+.burst .ring,
+.burst .halo {
+    opacity: 0;
 }
 
-.launched {
+.burst .core {
+    transform: scale(1.15);
+    opacity: 0;
+    transition:
+        transform 0.5s var(--ease),
+        opacity 0.5s 0.1s;
+}
+
+.burst .hint,
+.gone .hint {
+    opacity: 0;
+}
+
+.gone {
     position: absolute;
     opacity: 0;
     pointer-events: none;
-    transform: scale(0.4);
-    transition: all 0.5s;
+    transform: scale(0.6);
 }
 
 @keyframes spin {
@@ -193,48 +240,62 @@
 @keyframes breathe {
     50% {
         box-shadow:
+            inset 0 2px 8px rgba(255, 255, 255, 0.35),
+            inset 0 -6px 14px rgba(40, 10, 90, 0.35),
             0 0 0 16px transparent,
             0 20px 70px color-mix(in srgb, var(--primary) 60%, transparent);
     }
 }
 
-@keyframes wiggle {
+@keyframes pulse {
     50% {
-        transform: translateY(-4px) rotate(-6deg);
+        opacity: 0.55;
+        transform: scale(0.94);
     }
 }
 
-@keyframes shake {
-    25% {
-        translate: -2px 0;
-    }
-
-    75% {
-        translate: 2px 0;
-    }
-}
-
-@keyframes flicker {
-    50% {
-        transform: rotate(45deg) scaleY(1.4);
-    }
-}
-
-@keyframes tick {
+@keyframes wave {
     0% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+
+    100% {
         opacity: 0;
-        transform: scale(1.8);
+        transform: scale(4.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .halo,
+    .orbit,
+    .ring,
+    .core {
+        animation: none;
     }
 }
 
 @media (max-width: 640px) {
     .launch {
-        width: 200px;
-        height: 200px;
+        width: 210px;
+        height: 210px;
     }
 
     .core {
         width: 112px;
         height: 112px;
     }
+
+    .ring {
+        inset: 46px;
+    }
+}
+
+/* light mode: deeper lines so the orbits read on the pale background */
+:global(html.light) .orbit {
+    border-color: color-mix(in srgb, var(--primary-deep) 45%, transparent);
+}
+
+:global(html.light) .o3 {
+    border-color: color-mix(in srgb, var(--primary-deep) 22%, transparent);
 }

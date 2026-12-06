@@ -49,7 +49,7 @@
     stroke-width: 2;
     transform-box: fill-box;
     transform-origin: center;
-    animation: ring 0.7s var(--ease) forwards;
+    animation: ring 0.9s var(--ease) forwards;
 }
 
 @keyframes ring {

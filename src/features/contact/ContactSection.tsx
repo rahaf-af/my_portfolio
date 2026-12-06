@@ -5,19 +5,22 @@ import { Section } from '../../shared/components/Section/Section';
 import { useReducedMotion } from '../../shared/hooks/useReducedMotion';
 import { cx } from '../../shared/lib/cx';
 import { wait } from '../../shared/lib/wait';
-import { BuildLog } from './components/BuildLog/BuildLog';
 import { ContactCard } from './components/ContactCard/ContactCard';
-import { LaunchPad, type LaunchPhase } from './components/LaunchPad/LaunchPad';
+import { DEPLOY_COMMAND, DeployTerminal, type DeployPhase } from './components/DeployTerminal/DeployTerminal';
+import { LaunchPad, type PadPhase } from './components/LaunchPad/LaunchPad';
 import { Stars } from './components/Stars/Stars';
 import { BUILD_LOG } from './data/contact';
 import styles from './ContactSection.module.css';
 
-/** `npm run deploy`: press launch, the rocket lifts off, a short build log prints,
+/** `npm run deploy`: press the glowing core, the orbits pull in and a ring of light bursts out,
+ *  then the command types itself in a terminal, a short build log prints,
  *  and the contact card draws itself with a little chat inside. */
 export function ContactSection() {
     const { t } = useTranslation('contact');
     const reduce = useReducedMotion();
-    const [phase, setPhase] = useState<LaunchPhase>('idle');
+    const [pad, setPad] = useState<PadPhase>('idle');
+    const [phase, setPhase] = useState<DeployPhase | null>(null);
+    const [typed, setTyped] = useState('');
     const [lines, setLines] = useState(0);
     const [drawn, setDrawn] = useState(false);
     const busy = useRef(false);
@@ -25,20 +28,29 @@ export function ContactSection() {
     const launch = async () => {
         if (busy.current) return;
         busy.current = true;
-        setPhase('go');
-        await wait(reduce ? 0 : 140);
-        setPhase('lift');
-        await wait(reduce ? 0 : 600);
-        setPhase('launched');
+        setPad('charge');
+        await wait(reduce ? 0 : 650);
+        setPad('burst');
+        await wait(reduce ? 0 : 550);
+        setPad('gone');
+        setPhase('typing');
+        await wait(reduce ? 0 : 300);
+        for (let i = 1; i <= DEPLOY_COMMAND.length; i++) {
+            setTyped(DEPLOY_COMMAND.slice(0, i));
+            await wait(reduce ? 0 : 45);
+        }
+        await wait(reduce ? 0 : 250);
+        setPhase('building');
         for (let i = 1; i <= BUILD_LOG.length; i++) {
             setLines(i);
-            await wait(reduce ? 0 : 260);
+            await wait(reduce ? 0 : 320);
         }
+        setPhase('done');
         // two frames: the card is on the page before its border starts drawing
         requestAnimationFrame(() => requestAnimationFrame(() => setDrawn(true)));
     };
 
-    const launched = phase === 'launched';
+    const launched = phase === 'done';
 
     return (
         <Section id="contact" number="07" file="npm run deploy" className={styles.deploy}>
@@ -54,9 +66,9 @@ export function ContactSection() {
             </Reveal>
 
             <div className={styles.stage}>
-                <LaunchPad phase={phase} onLaunch={() => void launch()} />
+                <LaunchPad phase={pad} onLaunch={() => void launch()} />
+                {phase && <DeployTerminal phase={phase} typed={typed} lines={lines} />}
                 <div className={cx(styles.slot, launched && styles.open)}>
-                    <BuildLog count={lines} />
                     <ContactCard drawn={drawn} />
                     <p className={cx(styles.live, drawn && styles.liveOn)}>● live · waiting for your message</p>
                 </div>

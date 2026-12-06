@@ -3,7 +3,8 @@
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    width: 84px;
+    /* exactly the size of the theme switch next to it */
+    width: 66px;
     height: 38px;
     padding: 3px;
     border-radius: 999px;
@@ -56,7 +57,7 @@
 
 @media (max-width: 600px) {
     .switch {
-        width: 72px;
+        width: 58px;
         height: 34px;
     }
 }

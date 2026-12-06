@@ -137,6 +137,8 @@
 @media (max-width: 1100px) {
     .me {
         justify-self: center;
+        width: fit-content;
+        margin-inline: auto;
     }
 
     .button {
@@ -149,9 +151,12 @@
         max-width: 200px;
     }
 
+    /* same place as on the computer (above her hand), but never past the screen's edge:
+       the box hugs the memoji, and the bubble moves inward when there is not enough room */
     .bubble {
         top: -4%;
-        right: -34%;
+        right: max(-34%, calc((100% - 100vw) / 2 + 12px));
+        max-width: calc(100vw - 24px);
         padding: 7px 10px 7px 13px;
         font-size: 14px;
     }

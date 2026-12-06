@@ -13,11 +13,11 @@
     background: var(--surface);
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
     transition:
-        border-color 0.3s,
-        transform 0.4s var(--ease),
-        opacity 0.4s,
-        filter 0.4s,
-        box-shadow 0.4s;
+        border-color 0.5s,
+        transform 0.6s var(--ease),
+        opacity 0.6s,
+        filter 0.6s,
+        box-shadow 0.6s;
 }
 
 /* a thin line on top, lit only while the card is working */

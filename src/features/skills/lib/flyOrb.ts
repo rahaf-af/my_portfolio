@@ -31,12 +31,13 @@ export function flyOrb(svg: SVGSVGElement, from: Element, to: Element, classes: 
 
         const length = path.getTotalLength();
         // slower than it looks: the eye needs time to follow it
-        const duration = Math.min(1700, 850 + length * 1.1);
+        const duration = Math.min(2400, 1200 + length * 1.5);
         const start = performance.now();
 
         const step = (now: number) => {
             const q = Math.min(1, (now - start) / duration);
-            const e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
+            // ease in and out (sine): starts softly, glides, lands softly
+            const e = -(Math.cos(Math.PI * q) - 1) / 2;
             const p = path.getPointAtLength(e * length);
             path.style.strokeDashoffset = String(1 - e);
             orb.setAttribute('cx', String(p.x));
@@ -52,7 +53,7 @@ export function flyOrb(svg: SVGSVGElement, from: Element, to: Element, classes: 
             window.setTimeout(() => {
                 path.remove();
                 ring.remove();
-            }, 700);
+            }, 900);
             resolve();
         };
         requestAnimationFrame(step);

@@ -26,7 +26,8 @@
 
 .stage {
     position: relative;
-    min-height: 200px;
+    /* keeps the pad's height after it fades out, so the page doesn't jump */
+    min-height: 290px;
     display: grid;
     place-items: center;
     padding-bottom: var(--space-7);
