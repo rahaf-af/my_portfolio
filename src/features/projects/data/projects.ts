@@ -17,11 +17,10 @@ import marsadWomen from '../../../assets/images/projects/marsad/marsad-women.web
    media   what plays inside the browser frame (first match wins):
              video  a short muted recording in public/videos/ (8 to 12s, loops)
              shots  16:10 screenshots: the frame scrolls through them
-           with neither, a 'wip' project shows its name on a soft gradient,
-           and the 'next' card shows a blinking terminal line.
+           with neither, a 'wip' project shows its name on a soft gradient.
    ============================================================ */
 
-export type ProjectStatus = 'live' | 'wip' | 'next';
+export type ProjectStatus = 'live' | 'wip';
 
 export interface StoryStep {
     /** key in projects.json → story.<id>.steps.<key> */
@@ -34,7 +33,7 @@ export interface StoryStep {
 }
 
 export interface Project {
-    id: 'marsad' | 'lavendra' | 'next';
+    id: 'marsad' | 'lavendra';
     /** the big outlined word behind the card (Latin letters) */
     word: string;
     accent: string;
@@ -76,16 +75,6 @@ export const PROJECTS: Project[] = [
         liveUrl: '',
         githubUrl: 'https://github.com/rahaf-af/lavendra.git', // ← Lavendra's GitHub repository link
         tags: ['Next.js', 'TypeScript', 'Ant Design', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'Neon'],
-        chips: 0,
-    },
-    {
-        id: 'next',
-        word: 'NEXT',
-        accent: '#FF9EC4',
-        status: 'next',
-        liveUrl: '',
-        githubUrl: '',
-        tags: [],
         chips: 0,
     },
 ];
