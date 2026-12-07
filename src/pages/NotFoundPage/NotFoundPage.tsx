@@ -10,7 +10,7 @@ export function NotFoundPage() {
     return (
         <section className={styles.page}>
             <p className={styles.visuallyHidden}>{t('notFound.code')}</p>
-            <OrbitScene digits />
+            <OrbitScene text="404" />
             <h1 className={styles.title}>{t('notFound.title')}</h1>
             <p className={styles.text}>{t('notFound.text')}</p>
             <Link to="/" className={styles.back}>
