@@ -1,4 +1,4 @@
-/* paper is paper: the same warm white in both themes */
+/* warm white paper in light mode, a deep night-violet paper in dark mode */
 .card {
     position: relative;
     width: 100%;
@@ -123,6 +123,55 @@
     font: 12px var(--font-mono);
     color: #9a8fa8;
     direction: ltr;
+}
+
+/* ---------- dark mode: the same certificate, printed on night paper ---------- */
+:global(html:not(.light)) .card {
+    background:
+        radial-gradient(90% 70% at 50% 0%, rgba(181, 140, 255, 0.12), transparent 70%),
+        linear-gradient(160deg, #241a3c, #1a1230);
+    color: #f1e9ff;
+    box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(181, 140, 255, 0.16);
+}
+
+:global(html:not(.light)) .card:hover,
+:global(html:not(.light)) .card:focus-visible {
+    box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(181, 140, 255, 0.35),
+        0 0 40px rgba(154, 92, 240, 0.25);
+}
+
+:global(html:not(.light)) .inner {
+    border-color: rgba(181, 140, 255, 0.28);
+}
+
+:global(html:not(.light)) .inner::before {
+    border-color: rgba(181, 140, 255, 0.12);
+}
+
+:global(html:not(.light)) .seal {
+    box-shadow:
+        0 0 0 4px rgba(181, 140, 255, 0.16),
+        0 0 18px rgba(154, 92, 240, 0.45);
+}
+
+:global(html:not(.light)) .inner small {
+    color: #a497bd;
+}
+
+:global(html:not(.light)) .inner b {
+    color: #e4d4ff;
+}
+
+:global(html:not(.light)) .issuer {
+    color: #c2b5d8;
+}
+
+:global(html:not(.light)) .foot {
+    color: #8a7da3;
 }
 
 @media (max-width: 1200px) {
