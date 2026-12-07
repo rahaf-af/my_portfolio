@@ -17,14 +17,16 @@
     height: 14px;
 }
 
-/* the logo in its own color on the page and on the light cards; white on the dark cards */
-.page svg,
-:global(html.light) .card svg {
+/* the logo always in its own brand color (logos without one, like Next.js, follow the text) */
+.card svg,
+.page svg {
     color: var(--c, currentColor);
 }
 
+/* on dark backgrounds the deeper brand colors (TypeScript, PostgreSQL) get a little lift */
+:global(html:not(.light)) .card svg,
 :global(html:not(.light)) .page svg {
-    filter: brightness(1.25);
+    filter: brightness(1.3);
 }
 
 .card {
