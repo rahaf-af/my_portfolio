@@ -27,7 +27,7 @@ export function RouteErrorPage() {
 
     return (
         <section className={styles.page} role="alert">
-            <OrbitScene core={stale ? '↻' : ':('} fast={stale} />
+            <OrbitScene />
             <h1 className={styles.title}>{t(stale ? 'error.updatedTitle' : 'error.title')}</h1>
             <p className={styles.text}>{t(stale ? 'error.updatedText' : 'error.text')}</p>
             <div className={styles.actions}>

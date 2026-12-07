@@ -1,10 +1,9 @@
 .scene {
-    --size: clamp(120px, 20vw, 170px);
     position: relative;
     display: grid;
     place-items: center;
-    padding: 28px 48px;
-    margin-bottom: 8px;
+    padding: 40px 70px 24px;
+    margin-bottom: 4px;
 }
 
 /* a soft light behind everything */
@@ -20,119 +19,49 @@
 
 .star {
     position: absolute;
-    width: 4px;
-    height: 4px;
+    width: var(--s, 4px);
+    height: var(--s, 4px);
     border-radius: 50%;
     background: var(--primary-text);
     opacity: 0.5;
     animation: twinkle 3s ease-in-out infinite;
 }
 
-.digits {
-    display: flex;
-    align-items: center;
-}
-
-.digits b {
-    font: 700 calc(var(--size) * 1.05) / 1 var(--font-mono);
+/* the big number, as before */
+.text {
+    position: relative;
+    z-index: 1;
+    font: 700 clamp(88px, 15vw, 170px) / 1 var(--font-mono);
     background: linear-gradient(135deg, var(--primary-text), var(--pink));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
-/* ---------- the orbit ---------- */
-.orbit {
+/* the butterfly rests on the outer top corner of the last character */
+.word {
     position: relative;
-    width: var(--size);
-    height: var(--size);
-    display: grid;
-    place-items: center;
-}
-
-.digits {
-    gap: calc(var(--size) * 0.22);
-}
-
-.digits .orbit {
-    width: calc(var(--size) * 0.86);
-    height: calc(var(--size) * 0.86);
-}
-
-.digits .inner {
-    display: none;
-}
-
-.ring,
-.inner {
-    position: absolute;
-    border-radius: 50%;
-}
-
-.ring {
-    inset: 0;
-    border: 2px dashed color-mix(in srgb, var(--primary) 60%, transparent);
-    animation: spin 40s linear infinite;
-}
-
-.inner {
-    inset: 22%;
-    border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
-}
-
-.digits .ring {
-    border-width: 3px;
-    border-color: color-mix(in srgb, var(--primary) 70%, var(--pink));
-}
-
-.core {
-    position: relative;
-    width: 46%;
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #d3b8ff, var(--primary) 55%, var(--primary-deep));
-    box-shadow:
-        0 0 0 8px var(--glow),
-        0 14px 40px color-mix(in srgb, var(--primary) 45%, transparent);
-    color: #fff;
-    font: 700 calc(var(--size) * 0.17) / 1 var(--font-mono);
-}
-
-.fast .core {
-    animation: spin 2.4s linear infinite;
-}
-
-/* the butterfly flies around the orbit (the path turns, the butterfly leans into the turn) */
-.path {
-    position: absolute;
-    inset: -10%;
-    animation: spin 9s linear infinite;
-}
-
-.fast .path {
-    animation-duration: 3s;
+    display: inline-block;
 }
 
 .flyer {
     position: absolute;
-    top: 0;
-    left: 50%;
-    width: calc(var(--size) * 0.36);
-    translate: -50% -55%;
-    rotate: 90deg;
+    top: -0.06em;
+    right: -0.02em;
+    z-index: 2;
+    width: 0.36em;
+    font-size: clamp(88px, 15vw, 170px);
+    translate: 40% -62%;
+    pointer-events: none;
+}
+
+.solo {
+    width: clamp(110px, 16vw, 160px);
 }
 
 .butterfly {
     width: 100%;
     filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--primary) 50%, transparent));
-}
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
 }
 
 @keyframes twinkle {
@@ -151,10 +80,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .scene::before,
-    .star,
-    .ring,
-    .path,
-    .core {
+    .star {
         animation: none;
     }
 }
