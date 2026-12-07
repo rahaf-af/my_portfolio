@@ -15,6 +15,12 @@ import './shared/i18n';
 import { AppProviders } from './app/providers/AppProviders';
 import { router } from './app/router';
 import { hideSplash } from './app/splash/hideSplash';
+import { reloadOnce } from './shared/lib/reloadOnce';
+
+// a file from an older deploy is gone: reload once to get the new ones
+window.addEventListener('vite:preloadError', (event) => {
+    if (reloadOnce()) event.preventDefault();
+});
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
