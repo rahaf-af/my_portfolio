@@ -5,7 +5,7 @@
         "iam": "I'm",
         "me": "Rahaf"
     },
-    "role": "Front-end developer who builds with a <ltr>Full Stack</ltr> mindset.",
+    "role": "Software engineer with <ltr>Full Stack</ltr> experience, front-end at heart.",
     "lead": "I love the moment an <em>idea</em> turns into an <em>interface</em> right in front of you. Here you'll see how I build: from the first line all the way to launch.",
     "cta": {
         "work": "View my work",
@@ -26,7 +26,7 @@
     "terminal": {
         "label": "Type a command",
         "placeholder": "try: help",
-        "whoami": "Rahaf · Front-end developer",
+        "whoami": "Rahaf · Software engineer",
         "notFound": "command not found:",
         "try": "try",
         "themeUpdated": "theme updated",

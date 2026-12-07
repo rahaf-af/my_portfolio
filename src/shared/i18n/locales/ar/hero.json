@@ -5,7 +5,7 @@
         "iam": "أنا",
         "me": "رهف"
     },
-    "role": "مطوّرة واجهات أمامية، أبني بعقلية <ltr>Full Stack</ltr>.",
+    "role": "مهندسة برمجيات بخبرة في <ltr>Full Stack</ltr>، وقلبي مع الواجهات.",
     "lead": "أحبّ اللحظة التي تتحوّل فيها <em>الفكرة</em> إلى <em>واجهة</em> أمامك. هنا تشاهد كيف أبني: من أول سطر، حتى الإطلاق.",
     "cta": {
         "work": "شاهد أعمالي",
@@ -26,7 +26,7 @@
     "terminal": {
         "label": "اكتب أمراً",
         "placeholder": "جرّب: help",
-        "whoami": "رهف · مطوّرة واجهات أمامية",
+        "whoami": "رهف · مهندسة برمجيات",
         "notFound": "command not found:",
         "try": "try",
         "themeUpdated": "theme updated",
