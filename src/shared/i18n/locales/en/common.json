@@ -27,8 +27,8 @@
     },
     "notFound": {
         "code": "404",
-        "title": "This page got lost on the way",
-        "text": "The link is wrong or the page has moved somewhere else.",
+        "title": "Looks like you took a wrong turn",
+        "text": "The page you're looking for doesn't exist, or it moved somewhere else. The butterfly will take you back home.",
         "back": "Back to home"
     },
     "next": {
@@ -42,5 +42,12 @@
     "footer": {
         "text": "© {{year}} Rahaf Fallatah · designed and built by hand"
     },
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "error": {
+        "title": "Something went wrong",
+        "text": "The butterfly tripped for a moment. Reload the page, and if it happens again, head back home.",
+        "updatedTitle": "The site was just updated",
+        "updatedText": "Loading the new version now…",
+        "reload": "Reload the page"
+    }
 }

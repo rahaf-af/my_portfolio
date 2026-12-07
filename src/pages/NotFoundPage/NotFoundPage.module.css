@@ -10,26 +10,32 @@
     text-align: center;
 }
 
-.code {
-    margin: 0;
-    font: 700 clamp(72px, 14vw, 160px) / 1 var(--font-mono);
-    background: linear-gradient(135deg, var(--primary-text), var(--pink));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .title {
-    margin: 12px 0 0;
+    margin: 0;
     font-size: clamp(24px, 3vw, 34px);
 }
 
 .text {
     margin: 0 0 24px;
+    max-width: 440px;
     color: var(--muted);
+    line-height: 1.7;
 }
 
 .back {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -40,6 +46,40 @@
     color: #fff;
     font-weight: 600;
     text-decoration: none;
+}
+
+/* the error page: two buttons, and the error itself in small print */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding-inline: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--primary-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+}
+
+.detail {
+    max-width: min(560px, 100%);
+    margin-top: 28px;
+    color: var(--faint);
+    font: 12px / 1.6 var(--font-mono);
+    word-break: break-word;
 }
 
 .arrow {
