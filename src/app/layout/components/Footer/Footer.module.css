@@ -8,8 +8,21 @@
 .footer > div {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
+}
+
+.line {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* the same butterfly as the splash screen and the logo, tiny, flapping quietly */
+.butterfly {
+    width: 18px;
+    flex: none;
 }
 
 .exit {
