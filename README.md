@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/og-image.jpg" alt="Rahaf Fallatah, front-end developer, with her lilac butterfly" width="100%" />
+<img src="public/og-image.jpg" alt="Rahaf Fallatah, software engineer, with her lilac butterfly" width="100%" />
 
 <br />
 
@@ -10,7 +10,7 @@
 
 # 🦋 Rahaf Fallatah · Portfolio v2
 
-**A front-end developer's portfolio that doesn't just _say_ it's interactive: it proves it, section by section.**
+**A software engineer's portfolio that doesn't just _say_ it's interactive: it proves it, section by section.**
 
 <p dir="rtl">بورتفوليو رهف فلاته، النسخة الثانية: كل قسم فيه شيء تجرّبه بنفسك، بالعربية والإنجليزية، ليلاً ونهاراً.</p>
 
